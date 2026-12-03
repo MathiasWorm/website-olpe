@@ -1,0 +1,26 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
+
+// SITE_URL und BASE_PATH werden im Deploy-Workflow gesetzt.
+// Ohne eigene Domain: https://mathiasworm.github.io + /website-olpe
+// Mit eigener Domain: SITE_URL=https://www.example.de, BASE_PATH=/
+const site = process.env.SITE_URL ?? 'https://mathiasworm.github.io';
+// Leerer BASE_PATH (eigene Domain) bedeutet Root "/".
+const base =
+  process.env.BASE_PATH === undefined
+    ? '/website-olpe'
+    : process.env.BASE_PATH || '/';
+
+// https://astro.build/config
+export default defineConfig({
+  site,
+  base,
+  output: 'static',
+  trailingSlash: 'ignore',
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  integrations: [sitemap()],
+});

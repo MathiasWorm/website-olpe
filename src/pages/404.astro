@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout
+  title="Seite nicht gefunden – Ferienwohnung Olpe"
+  description="Diese Seite existiert nicht."
+  noindex
+>
+  <main class="mx-auto flex max-w-3xl flex-col gap-6 px-6 py-24">
+    <h1 class="text-4xl font-bold tracking-tight">Seite nicht gefunden</h1>
+    <p class="text-lg text-stone-600">
+      Die gesuchte Seite gibt es leider nicht.
+    </p>
+    <a class="text-teal-700 underline underline-offset-4" href={url('/')}>
+      Zur Startseite
+    </a>
+  </main>
+</BaseLayout>
