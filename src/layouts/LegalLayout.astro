@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { apartment } from '../data/apartment';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={`${title} – ${apartment.name}`} description={description}>
+  <header class="bg-forest-900 text-white">
+    <nav class="mx-auto max-w-3xl px-6 py-5" aria-label="Hauptnavigation">
+      <a href={url('/')} class="font-display text-xl font-semibold">
+        ← {apartment.name}
+      </a>
+    </nav>
+  </header>
+  <main class="mx-auto max-w-3xl px-6 py-16">
+    <h1 class="font-display text-4xl font-semibold text-forest-900">{title}</h1>
+    <div class="mt-8 space-y-4 text-stone-700">
+      <slot />
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

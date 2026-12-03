@@ -1,0 +1,32 @@
+---
+import { apartment } from '../data/apartment';
+import { url } from '../lib/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-forest-900 pt-12 pb-28 text-sm text-white/70">
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 border-t border-white/10 px-6 pt-8 sm:flex-row sm:items-center sm:justify-between">
+    <p>
+      <span class="font-display text-base font-semibold text-white">
+        {apartment.name}
+      </span>{' '}
+      · {apartment.location}
+    </p>
+    <nav aria-label="Rechtliches">
+      <ul class="flex gap-6">
+        <li>
+          <a class="hover:text-white" href={url('/impressum')}>
+            Impressum
+          </a>
+        </li>
+        <li>
+          <a class="hover:text-white" href={url('/datenschutz')}>
+            Datenschutz
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <p>© {year}</p>
+  </div>
+</footer>

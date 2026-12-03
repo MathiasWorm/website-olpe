@@ -1,0 +1,200 @@
+---
+import { apartment } from '../data/apartment';
+import { holiduUrl } from '../lib/holidu';
+
+const guestOptions = Array.from(
+  { length: apartment.maxGuests },
+  (_, i) => i + 1,
+);
+---
+
+<!-- Mitlaufende Leiste: erscheint, sobald der Hero aus dem Bild gescrollt ist. -->
+<div
+  data-sticky-cta
+  class="pointer-events-none fixed inset-x-0 bottom-0 z-30 translate-y-full p-3 opacity-0 transition duration-300 data-visible:pointer-events-auto data-visible:translate-y-0 data-visible:opacity-100 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:p-0"
+>
+  <div class="flex items-center gap-2 rounded-full bg-white/95 p-2 shadow-2xl ring-1 ring-black/5 backdrop-blur">
+    <p class="hidden pr-2 pl-4 text-sm text-stone-600 md:block">
+      ab <strong class="text-forest-900">{apartment.priceFrom} €</strong> /
+      Nacht
+    </p>
+    <button
+      type="button"
+      data-open-booking
+      class="flex-1 rounded-full bg-sun-400 px-4 py-3 whitespace-nowrap sm:px-5 text-sm font-semibold text-forest-900 transition hover:bg-sun-300 sm:flex-none"
+    >
+      Verfügbarkeit prüfen
+    </button>
+    <a
+      href={holiduUrl()}
+      target="_blank"
+      rel="noopener"
+      data-book-now
+      class="flex-1 rounded-full bg-forest-800 px-4 py-3 whitespace-nowrap sm:px-5 text-center text-sm font-semibold text-white transition hover:bg-forest-700 sm:flex-none"
+    >
+      Jetzt buchen
+    </a>
+  </div>
+</div>
+
+<dialog
+  data-booking-dialog
+  aria-labelledby="booking-title"
+  class="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl bg-white p-0 shadow-2xl"
+>
+  <form method="dialog" data-booking-form class="flex flex-col gap-5 p-7">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2
+          id="booking-title"
+          class="font-display text-2xl font-semibold text-forest-900"
+        >
+          Verfügbarkeit prüfen
+        </h2>
+        <p class="mt-1 text-sm text-stone-600">
+          Wählen Sie Ihren Zeitraum – Preis und Verfügbarkeit sehen Sie direkt
+          bei Holidu.
+        </p>
+      </div>
+      <button
+        type="submit"
+        value="cancel"
+        formnovalidate
+        class="grid size-9 shrink-0 place-items-center rounded-full text-xl text-stone-500 hover:bg-stone-100"
+        aria-label="Schließen"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <label class="flex flex-col gap-1 text-sm font-medium text-stone-700">
+        Anreise
+        <input
+          type="date"
+          name="checkin"
+          required
+          class="rounded-xl border border-stone-300 px-3 py-2.5 text-base"
+        />
+      </label>
+      <label class="flex flex-col gap-1 text-sm font-medium text-stone-700">
+        Abreise
+        <input
+          type="date"
+          name="checkout"
+          required
+          class="rounded-xl border border-stone-300 px-3 py-2.5 text-base"
+        />
+      </label>
+    </div>
+
+    <label class="flex flex-col gap-1 text-sm font-medium text-stone-700">
+      Gäste
+      <select
+        name="adults"
+        class="rounded-xl border border-stone-300 px-3 py-2.5 text-base"
+      >
+        {guestOptions.map((n) => (
+          <option value={n} selected={n === 2}>
+            {n} {n === 1 ? 'Gast' : 'Gäste'}
+          </option>
+        ))}
+      </select>
+    </label>
+
+    <p data-booking-error class="hidden text-sm text-red-700" role="alert"></p>
+
+    <button
+      type="submit"
+      value="search"
+      class="rounded-full bg-sun-400 px-6 py-3.5 font-semibold text-forest-900 transition hover:bg-sun-300"
+    >
+      Preise &amp; Verfügbarkeit auf Holidu ansehen
+    </button>
+    <p class="text-center text-xs text-stone-500">
+      Die Buchung wird sicher über Holidu abgewickelt und öffnet sich in einem
+      neuen Tab.
+    </p>
+  </form>
+</dialog>
+
+<script>
+  import { holiduUrl } from '../lib/holidu';
+
+  const dialog = document.querySelector<HTMLDialogElement>(
+    '[data-booking-dialog]',
+  );
+  const form = dialog?.querySelector<HTMLFormElement>('[data-booking-form]');
+  const error = dialog?.querySelector<HTMLElement>('[data-booking-error]');
+  const checkin = form?.querySelector<HTMLInputElement>('[name="checkin"]');
+  const checkout = form?.querySelector<HTMLInputElement>('[name="checkout"]');
+  const adults = form?.querySelector<HTMLSelectElement>('[name="adults"]');
+
+  const isoDate = (d: Date) => d.toLocaleDateString('sv-SE'); // YYYY-MM-DD, lokale Zeit
+  const addDays = (iso: string, days: number) => {
+    const d = new Date(`${iso}T12:00:00`);
+    d.setDate(d.getDate() + days);
+    return isoDate(d);
+  };
+
+  const today = isoDate(new Date());
+  if (checkin && checkout) {
+    checkin.min = today;
+    checkout.min = addDays(today, 1);
+    checkin.addEventListener('change', () => {
+      if (!checkin.value) return;
+      checkout.min = addDays(checkin.value, 1);
+      if (!checkout.value || checkout.value <= checkin.value) {
+        checkout.value = addDays(checkin.value, 7);
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-open-booking]').forEach((button) =>
+    button.addEventListener('click', () => {
+      error?.classList.add('hidden');
+      dialog?.showModal();
+      checkin?.focus();
+    }),
+  );
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  form?.addEventListener('submit', (event) => {
+    const submitter = (event as SubmitEvent)
+      .submitter as HTMLButtonElement | null;
+    if (submitter?.value === 'cancel') return;
+    event.preventDefault();
+    if (
+      !checkin?.value ||
+      !checkout?.value ||
+      checkout.value <= checkin.value
+    ) {
+      if (error) {
+        error.textContent = 'Bitte wählen Sie eine Abreise nach der Anreise.';
+        error.classList.remove('hidden');
+      }
+      return;
+    }
+    const target = holiduUrl({
+      checkin: checkin.value,
+      checkout: checkout.value,
+      adults: Number(adults?.value ?? 2),
+    });
+    window.open(target, '_blank', 'noopener');
+    dialog?.close();
+  });
+
+  // Mitlaufende Leiste einblenden, sobald die Buttons im Hero nicht sichtbar sind.
+  const sticky = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const heroCta = document.querySelector('[data-hero-cta]');
+  if (sticky && heroCta) {
+    new IntersectionObserver(([entry]) => {
+      sticky.toggleAttribute('data-visible', !entry?.isIntersecting);
+    }).observe(heroCta);
+  } else {
+    sticky?.setAttribute('data-visible', '');
+  }
+</script>

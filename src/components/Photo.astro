@@ -1,0 +1,46 @@
+---
+import { Picture } from 'astro:assets';
+import type { PhotoMeta } from '../data/photos';
+import { getPhoto } from '../lib/photos';
+
+interface Props {
+  photo: PhotoMeta;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  priority?: boolean;
+}
+
+const {
+  photo,
+  widths,
+  sizes,
+  class: className,
+  priority = false,
+} = Astro.props;
+const src = getPhoto(photo.file);
+---
+
+{src ? (
+  <Picture
+    src={src}
+    alt={photo.alt}
+    widths={widths}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    class={className}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={photo.alt}
+    class:list={[
+      className,
+      'grid place-items-center bg-gradient-to-br from-forest-200 to-sand-200 p-4 text-center text-sm text-forest-800',
+    ]}
+  >
+    Foto folgt: {photo.caption}
+  </div>
+)}

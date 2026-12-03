@@ -1,0 +1,35 @@
+---
+import { apartment } from '../data/apartment';
+import { url } from '../lib/url';
+---
+
+<header class="absolute inset-x-0 top-0 z-20">
+  <nav
+    class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 text-white"
+    aria-label="Hauptnavigation"
+  >
+    <a
+      href={url('/')}
+      class="font-display text-xl font-semibold tracking-tight"
+    >
+      {apartment.name}
+    </a>
+    <ul class="hidden items-center gap-8 text-sm font-medium sm:flex">
+      <li>
+        <a class="hover:text-sun-300" href="#galerie">
+          Galerie
+        </a>
+      </li>
+      <li>
+        <a class="hover:text-sun-300" href="#bewertungen">
+          Bewertungen
+        </a>
+      </li>
+      <li>
+        <a class="hover:text-sun-300" href="#gut-zu-wissen">
+          Gut zu wissen
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

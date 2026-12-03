@@ -1,0 +1,159 @@
+---
+import { getImage } from 'astro:assets';
+import Photo from './Photo.astro';
+import { galleryPhotos } from '../data/photos';
+import { getPhoto } from '../lib/photos';
+
+// Große Version für die Lightbox; ohne Foto bleibt der Link leer.
+const items = await Promise.all(
+  galleryPhotos.map(async (photo) => {
+    const src = getPhoto(photo.file);
+    const large = src
+      ? await getImage({ src, width: 1920, format: 'webp' })
+      : undefined;
+    return { photo, href: large?.src };
+  }),
+);
+---
+
+<section id="galerie" class="bg-sand-50 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold tracking-widest text-forest-500 uppercase">
+        Galerie
+      </p>
+      <h2 class="mt-2 font-display text-4xl font-semibold text-forest-900 sm:text-5xl">
+        Was Sie erwartet
+      </h2>
+      <p class="mt-4 text-lg text-stone-600">
+        120 m² auf zwei Etagen, hell und modern eingerichtet – mit Dachterrasse,
+        zwei Bädern und Platz für bis zu sechs Gäste.
+      </p>
+    </div>
+
+    <ul
+      class="mt-12 grid auto-rows-[14rem] grid-cols-2 gap-3 sm:auto-rows-[16rem] md:grid-cols-4 md:gap-4"
+      data-gallery
+    >
+      {items.map(({ photo, href }, i) => (
+        <li
+          class:list={[
+            'group relative overflow-hidden rounded-2xl',
+            i === 0 && 'col-span-2 row-span-2',
+            i === 5 && 'col-span-2',
+          ]}
+        >
+          <a
+            href={href ?? '#galerie'}
+            data-lightbox-item
+            data-caption={photo.caption}
+            data-alt={photo.alt}
+            class="block size-full"
+            aria-label={`${photo.caption} – Großansicht öffnen`}
+          >
+            <Photo
+              photo={photo}
+              widths={[400, 800, 1200]}
+              sizes={
+                i === 0
+                  ? '(min-width: 768px) 50vw, 100vw'
+                  : '(min-width: 768px) 25vw, 50vw'
+              }
+              class="size-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-10 text-sm font-medium text-white opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
+              {photo.caption}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog
+    data-lightbox
+    class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/80"
+    aria-label="Bildergalerie"
+  >
+    <figure class="flex max-h-[92vh] max-w-[94vw] flex-col items-center gap-3">
+      <img
+        data-lightbox-img
+        alt=""
+        class="max-h-[82vh] w-auto rounded-xl object-contain"
+      />
+      <figcaption
+        data-lightbox-caption
+        class="text-sm text-white/90"
+      ></figcaption>
+    </figure>
+    <button
+      type="button"
+      data-lightbox-close
+      class="fixed top-4 right-4 grid size-11 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-white/30"
+      aria-label="Schließen"
+    >
+      ×
+    </button>
+    <button
+      type="button"
+      data-lightbox-prev
+      class="fixed top-1/2 left-4 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-white/30"
+      aria-label="Vorheriges Bild"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      data-lightbox-next
+      class="fixed top-1/2 right-4 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-white/30"
+      aria-label="Nächstes Bild"
+    >
+      ›
+    </button>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const img = dialog?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const caption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-item]'),
+  ].filter((a) => !a.getAttribute('href')?.startsWith('#'));
+  let current = 0;
+
+  function show(index: number) {
+    if (!dialog || !img || !caption || links.length === 0) return;
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    if (!link) return;
+    img.src = link.href;
+    img.alt = link.dataset.alt ?? '';
+    caption.textContent = `${link.dataset.caption ?? ''} · ${current + 1} / ${links.length}`;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  links.forEach((link, i) =>
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      show(i);
+    }),
+  );
+
+  dialog
+    ?.querySelector('[data-lightbox-close]')
+    ?.addEventListener('click', () => dialog.close());
+  dialog
+    ?.querySelector('[data-lightbox-prev]')
+    ?.addEventListener('click', () => show(current - 1));
+  dialog
+    ?.querySelector('[data-lightbox-next]')
+    ?.addEventListener('click', () => show(current + 1));
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+</script>
