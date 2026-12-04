@@ -13,15 +13,16 @@ Buchungen laufen über **Holidu.de**: Die Website verlinkt dorthin und wickelt s
 
 ## Befehle
 
-| Befehl            | Zweck                                                    |
-| ----------------- | -------------------------------------------------------- |
-| `npm run dev`     | Dev-Server (http://localhost:4321/website-olpe/)         |
-| `npm run build`   | Produktions-Build nach `dist/`                           |
-| `npm run preview` | Build lokal ansehen                                      |
-| `npm run check`   | Typprüfung (`astro check`)                               |
-| `npm run lint`    | ESLint                                                   |
-| `npm run format`  | Prettier (schreibt)                                      |
-| `npm run verify`  | Alles, was die CI prüft. **Vor jedem Commit ausführen.** |
+| Befehl                            | Zweck                                                    |
+| --------------------------------- | -------------------------------------------------------- |
+| `npm run dev`                     | Dev-Server (http://localhost:4321/website-olpe/)         |
+| `npm run build`                   | Produktions-Build nach `dist/`                           |
+| `npm run preview`                 | Build lokal ansehen                                      |
+| `npm run check`                   | Typprüfung (`astro check`)                               |
+| `npm run lint`                    | ESLint                                                   |
+| `npm run format`                  | Prettier (schreibt)                                      |
+| `npm run verify`                  | Alles, was die CI prüft. **Vor jedem Commit ausführen.** |
+| `npm run photos:optimize -- temp` | Fotos aus `temp/` aufbereiten → `src/assets/photos/`     |
 
 Den Dev-Server im Hintergrund starten: `npx astro dev --background`
 (verwalten mit `astro dev stop | status | logs`).
@@ -30,7 +31,7 @@ Den Dev-Server im Hintergrund starten: `npx astro dev --background`
 
 ```
 src/
-  assets/photos/             # Fotos der Wohnung – NICHT committet (gitignored)
+  assets/photos/             # Aufbereitete Fotos (JPEG-Master, via photos:optimize)
   components/                # Hero, Gallery, Testimonials, BookingCta, …
   data/                      # Stammdaten: apartment.ts, photos.ts, reviews.ts
   layouts/                   # BaseLayout (HTML/SEO), LegalLayout
@@ -74,8 +75,10 @@ public/                      # Statische Dateien, unverändert ausgeliefert
 - Semantisches HTML, genau eine `<h1>` pro Seite, `alt`-Texte für alle Bilder.
 - Jede Seite übergibt `title` und `description` an `BaseLayout`.
 - Bilder über `astro:assets` (`<Image />`) einbinden, nicht als rohe `<img>` aus `/public`.
-- Fotos der Wohnung immer über `Photo.astro` + `src/data/photos.ts` einbinden. Fotos werden
-  nicht committet; der Build muss auch ohne sie funktionieren (Platzhalter).
+- Fotos der Wohnung immer über `Photo.astro` + `src/data/photos.ts` einbinden.
+- Neue Fotos nie direkt committen: Original nach `temp/` (gitignored), dann
+  `npm run photos:optimize -- temp` (max. 2400 px, mozjpeg, ohne EXIF/GPS). Nur das
+  Ergebnis in `src/assets/photos/` wird committet. Details: `src/assets/photos/README.md`.
 
 ### Bewertungen
 
