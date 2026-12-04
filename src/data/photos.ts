@@ -9,70 +9,70 @@ export interface PhotoMeta {
 }
 
 export const heroPhoto: PhotoMeta = {
-  file: '13-roof-terrace-garden-view.jpg',
-  alt: 'Dachterrasse mit Sonnenschirm und Blick ins Grüne',
+  file: '13-roof-terrace-garden-view.png',
+  alt: 'Dachterrasse mit Sonnenschirm und Blick auf den grünen Garten',
   caption: 'Dachterrasse mit Blick ins Grüne',
 };
 
 export const galleryPhotos: PhotoMeta[] = [
   {
-    file: '02-roof-terrace-lounge.jpg',
-    alt: 'Dachterrasse mit Lounge-Sofa, Esstisch und Sonnenschirm',
-    caption: 'Dachterrasse mit Lounge und Essplatz',
-  },
-  {
-    file: '04-living-room-sofas.jpg',
-    alt: 'Wohnzimmer mit zwei schwarzen Ledersofas und Couchtisch',
+    file: '14-living-room-lounge.png',
+    alt: 'Helles Wohnzimmer mit zwei Ledersofas, gelbem Hocker und Couchtisch',
     caption: 'Wohnzimmer',
   },
   {
-    file: '01-kitchen-dining.jpg',
+    file: '10-bedroom-second-floor.png',
+    alt: 'Schlafzimmer unter dem Dach mit Doppelbett und Holzbalken',
+    caption: 'Schlafzimmer im Dachgeschoss',
+  },
+  {
+    file: '11-bathroom-large-whirlpool.png',
+    alt: 'Großes Bad mit Eck-Whirlpool, Sternenhimmel und Doppelwaschtisch',
+    caption: 'Großes Bad mit Whirlpool',
+  },
+  {
+    file: '06-bedroom-first-floor.png',
+    alt: 'Helles Schlafzimmer mit Doppelbett, Kleiderschrank und Schreibtisch',
+    caption: 'Schlafzimmer im 1. OG',
+  },
+  {
+    file: '09-office-sofa-bed.png',
+    alt: 'Arbeitszimmer mit Holzschreibtisch, Monitor und Schlafsofa',
+    caption: 'Arbeitszimmer mit Schlafsofa',
+  },
+  {
+    file: '01-kitchen-dining.png',
     alt: 'Voll ausgestattete Küche mit Essecke und Eckbank',
     caption: 'Küche mit Essbereich',
   },
   {
-    file: '06-bedroom-first-floor.jpg',
-    alt: 'Helles Schlafzimmer mit Doppelbett und Schreibtisch',
-    caption: 'Schlafzimmer im 1. OG',
+    file: '12-bathroom-large-mosaic.png',
+    alt: 'Großes Bad mit Mosaikwand, Whirlpool und Waschtisch',
+    caption: 'Großes Bad mit Mosaikwand',
   },
   {
-    file: '11-bathroom-large-whirlpool.jpg',
-    alt: 'Großes Badezimmer mit Eck-Whirlpool und Mosaikwand',
-    caption: 'Großes Bad mit Whirlpool',
+    file: '02-roof-terrace-lounge.png',
+    alt: 'Dachterrasse mit Lounge-Sofa, Esstisch und Sonnenschirm',
+    caption: 'Dachterrasse mit Lounge',
   },
   {
-    file: '10-bedroom-second-floor.jpg',
-    alt: 'Schlafzimmer unter dem Dach mit Doppelbett',
-    caption: 'Schlafzimmer im 2. OG',
-  },
-  {
-    file: '05-living-room-tv.jpg',
-    alt: 'Wohnzimmer mit Fernseher, Sessel und Vitrine',
+    file: '05-living-room-tv.png',
+    alt: 'Wohnzimmer mit Fernseher, Sessel und gelben Akzenten',
     caption: 'Wohnzimmer mit TV',
   },
   {
-    file: '09-office-sofa-bed.jpg',
-    alt: 'Arbeitszimmer mit Schreibtisch, Monitor und Schlafsofa',
-    caption: 'Arbeitszimmer mit Schlafsofa',
-  },
-  {
-    file: '12-bathroom-large-vanity.jpg',
-    alt: 'Waschtisch mit großem Spiegel im großen Bad',
-    caption: 'Waschtisch im großen Bad',
-  },
-  {
-    file: '03-bathroom-small.jpg',
-    alt: 'Zweites Badezimmer mit Dusche, Waschbecken und WC',
+    file: '03-bathroom-small.png',
+    alt: 'Zweites Bad mit Dusche, Waschtisch und WC',
     caption: 'Zweites Bad mit Dusche',
   },
   {
-    file: '08-staircase.jpg',
-    alt: 'Holztreppe zwischen den beiden Etagen',
+    file: '08-staircase.png',
+    alt: 'Helle Holztreppe zwischen den beiden Etagen',
     caption: 'Treppe zwischen den Etagen',
   },
   {
-    file: '07-hallway.jpg',
-    alt: 'Heller Flur mit gemustertem Läufer',
+    file: '07-hallway.png',
+    alt: 'Heller Flur mit gemustertem Läufer und Garderobe',
     caption: 'Flur',
   },
 ];
