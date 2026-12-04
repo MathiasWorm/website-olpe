@@ -37,8 +37,8 @@ export const galleryPhotos: PhotoMeta[] = [
   },
   {
     file: '09-office-sofa-bed.png',
-    alt: 'Arbeitszimmer mit Holzschreibtisch, Monitor und Schlafsofa',
-    caption: 'Arbeitszimmer mit Schlafsofa',
+    alt: 'Büro mit Holzschreibtisch, Monitor und Schlafsofa',
+    caption: 'Büro mit Schlafsofa',
   },
   {
     file: '01-kitchen-dining.png',

@@ -12,13 +12,13 @@ export const apartment = {
   facts: [
     { label: 'Wohnfläche', value: '120 m²' },
     { label: 'Gäste', value: 'bis 6' },
-    { label: 'Schlafzimmer', value: '3' },
+    { label: 'Schlafzimmer', value: '2 + Büro' },
     { label: 'Badezimmer', value: '2' },
   ],
   highlights: [
     'Dachterrasse mit Lounge & Gasgrill',
     'Zwei Bäder mit Whirlpool',
-    'Arbeitszimmer mit Schlafsofa',
+    'Büro mit Schlafsofa',
     'WLAN (videocall-tauglich)',
     'Wallbox für E-Autos (gegen Gebühr)',
     'Bettwäsche & Handtücher inklusive',
