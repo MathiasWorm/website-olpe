@@ -9,11 +9,11 @@ const dateFormat = new Intl.DateTimeFormat('de-DE', {
 });
 ---
 
-<section id="bewertungen" class="bg-forest-900 py-20 text-white sm:py-28">
+<section id="bewertungen" class="bg-espresso-900 py-20 text-white sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
     <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <div class="max-w-2xl">
-        <p class="text-sm font-semibold tracking-widest text-sun-300 uppercase">
+        <p class="text-sm font-semibold tracking-widest text-oak-300 uppercase">
           Bewertungen
         </p>
         <h2 class="mt-2 font-display text-4xl font-semibold sm:text-5xl">
@@ -21,7 +21,7 @@ const dateFormat = new Intl.DateTimeFormat('de-DE', {
         </h2>
       </div>
       <div class="flex items-center gap-4">
-        <p class="font-display text-6xl font-semibold text-sun-300">
+        <p class="font-display text-6xl font-semibold text-oak-300">
           {rating.score}
           <span class="text-2xl text-white/60">/{rating.maxScore}</span>
         </p>
@@ -38,12 +38,12 @@ const dateFormat = new Intl.DateTimeFormat('de-DE', {
           <figure class="flex h-full flex-col rounded-3xl bg-white/5 p-8 ring-1 ring-white/10">
             <div class="flex items-center justify-between">
               <p
-                class="text-sun-300"
+                class="text-oak-300"
                 aria-label={`${review.score} von 10 Punkten`}
               >
                 <span aria-hidden="true">★★★★★</span>
               </p>
-              <p class="rounded-full bg-sun-400 px-2.5 py-0.5 text-sm font-semibold text-forest-900">
+              <p class="rounded-full bg-oak-300 px-2.5 py-0.5 text-sm font-semibold text-espresso-900">
                 {review.score.toFixed(1)}
               </p>
             </div>
@@ -72,7 +72,7 @@ const dateFormat = new Intl.DateTimeFormat('de-DE', {
         href={holiduUrl()}
         target="_blank"
         rel="noopener"
-        class="font-medium text-sun-300 underline underline-offset-4 hover:text-sun-400"
+        class="font-medium text-oak-300 underline underline-offset-4 hover:text-white"
       >
         Alle Bewertungen auf Holidu lesen
       </a>

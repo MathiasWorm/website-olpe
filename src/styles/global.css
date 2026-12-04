@@ -6,22 +6,30 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
 
-  /* Sauerland: Waldgrün, warmer Sand, Akzent im Gelb der Kissen */
-  --color-forest-50: oklch(0.97 0.015 155);
-  --color-forest-100: oklch(0.93 0.03 155);
-  --color-forest-200: oklch(0.86 0.05 155);
-  --color-forest-500: oklch(0.55 0.08 155);
-  --color-forest-700: oklch(0.4 0.07 155);
-  --color-forest-800: oklch(0.32 0.055 155);
-  --color-forest-900: oklch(0.25 0.04 155);
+  /*
+   * Farbkonzept aus den Wohnungsfotos abgeleitet:
+   * Cream/Oak = weiße Wände & helles Eichenholz, Terra = Terrakotta-Akzente
+   * (Bettwäsche, Handtücher, Mosaik), Espresso = dunkles Leder, Olive = Garten.
+   */
+  --color-cream-50: oklch(0.985 0.006 80);
+  --color-cream-100: oklch(0.965 0.014 75);
+  --color-cream-200: oklch(0.925 0.024 72);
 
-  --color-sand-50: oklch(0.985 0.006 85);
-  --color-sand-100: oklch(0.96 0.014 85);
-  --color-sand-200: oklch(0.91 0.024 85);
+  --color-oak-200: oklch(0.88 0.04 72);
+  --color-oak-300: oklch(0.82 0.065 70);
+  --color-oak-500: oklch(0.7 0.085 65);
 
-  --color-sun-300: oklch(0.86 0.13 88);
-  --color-sun-400: oklch(0.81 0.15 82);
-  --color-sun-500: oklch(0.75 0.15 75);
+  --color-terra-300: oklch(0.8 0.08 50);
+  --color-terra-500: oklch(0.64 0.12 45);
+  --color-terra-700: oklch(0.52 0.12 40);
+  --color-terra-800: oklch(0.45 0.105 38);
+
+  --color-espresso-700: oklch(0.4 0.03 50);
+  --color-espresso-800: oklch(0.31 0.025 50);
+  --color-espresso-900: oklch(0.235 0.018 50);
+
+  --color-olive-500: oklch(0.56 0.08 125);
+  --color-olive-700: oklch(0.42 0.065 125);
 }
 
 @layer base {
@@ -37,7 +45,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sun-500);
+    outline: 2px solid var(--color-terra-500);
     outline-offset: 3px;
   }
 
