@@ -22,13 +22,61 @@ export const apartment = {
     { value: '2', label: 'Badezimmer' },
     { value: '120', label: 'm² Wohnfläche' },
   ],
+  /** Ausstattung (Sektion „Ausstattung“), Symbole siehe Amenities.astro */
   highlights: [
-    'Dachterrasse mit Lounge & Gasgrill',
-    'Zwei Bäder mit Whirlpool',
-    'Büro mit Schlafsofa',
-    'WLAN (videocall-tauglich)',
-    'Wallbox für E-Autos (gegen Gebühr)',
-    'Bettwäsche & Handtücher inklusive',
+    {
+      icon: 'grill',
+      title: 'Eigene Dachterrasse',
+      text: 'Mit Lounge und Gasgrill.',
+    },
+    {
+      icon: 'bath',
+      title: 'Zwei Bäder',
+      text: 'Eines davon mit Whirlpool.',
+    },
+    {
+      icon: 'sofa',
+      title: 'Büro mit Schlafsofa',
+      text: 'Arbeitsplatz und Schlafplatz für zwei.',
+    },
+    {
+      icon: 'wifi',
+      title: 'WLAN',
+      text: 'Videocall-tauglich.',
+    },
+    {
+      icon: 'bolt',
+      title: 'Wallbox für E-Autos',
+      text: 'Gegen Gebühr.',
+    },
+    {
+      icon: 'towel',
+      title: 'Bettwäsche & Handtücher',
+      text: 'Inklusive.',
+    },
+  ],
+  /** Ausstattung für Familien (Sektion „Ausstattung“, Gruppe „Kinderfreundlich“) */
+  kids: [
+    {
+      icon: 'crib',
+      title: 'Kindergitterbett',
+      text: 'Für erholsame Nächte der Kleinsten.',
+    },
+    {
+      icon: 'gate',
+      title: 'Treppenschutzgitter',
+      text: 'Sicher unterwegs zwischen den Etagen.',
+    },
+    {
+      icon: 'playground',
+      title: 'Spielplatz gegenüber',
+      text: 'Zum Toben nur ein paar Schritte entfernt.',
+    },
+    {
+      icon: 'toys',
+      title: 'Kinderspielzeug',
+      text: 'Für Regentage und ruhige Stunden.',
+    },
   ],
   houseRules: [
     { label: 'Anreise', value: '15:00 – 20:00 Uhr' },
