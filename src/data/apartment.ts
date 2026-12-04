@@ -9,11 +9,18 @@ export const apartment = {
   location: 'Olpe · Biggesee · Sauerland',
   summary:
     'Neue, großzügige Ferienwohnung auf zwei Etagen – ruhig und grün gelegen, nur wenige Minuten vom Olper Zentrum und vom Biggesee entfernt. Ideal für Familien, Paare, Freunde und Geschäftsreisende.',
+  hero: {
+    eyebrow: 'Ferienwohnung in Olpe am Biggesee',
+    headline: ['Ankommen.', 'Durchatmen.'],
+    headlineAccent: 'Willkommen.',
+    lead: '120 m² auf zwei Etagen mit eigener Dachterrasse – ruhig im Grünen und trotzdem nur wenige Minuten von der Innenstadt.',
+  },
+  /** Kennzahlen im Hero. Das dritte Schlafzimmer ist das Büro mit Schlafsofa. */
   facts: [
-    { label: 'Wohnfläche', value: '120 m²' },
-    { label: 'Gäste', value: 'bis 6' },
-    { label: 'Schlafzimmer', value: '2 + Büro' },
-    { label: 'Badezimmer', value: '2' },
+    { value: '6', label: 'Gäste' },
+    { value: '3', label: 'Schlafzimmer' },
+    { value: '2', label: 'Badezimmer' },
+    { value: '120', label: 'm² Wohnfläche' },
   ],
   highlights: [
     'Dachterrasse mit Lounge & Gasgrill',

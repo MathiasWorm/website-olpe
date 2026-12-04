@@ -37,6 +37,22 @@
 
   --color-olive-500: oklch(0.56 0.08 125);
   --color-olive-700: oklch(0.42 0.065 125);
+
+  /* Verfügbarkeits-Lämpchen (Design-Entwurf): Grün mit pulsierendem Ring */
+  --color-available: #8fd19e;
+  --animate-availability: availability-pulse 2s infinite;
+
+  @keyframes availability-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(143 209 158 / 0.6);
+    }
+    70% {
+      box-shadow: 0 0 0 12px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
 }
 
 @layer base {
