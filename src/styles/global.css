@@ -26,6 +26,7 @@
   --color-oak-300: oklch(0.82 0.065 70);
   --color-oak-500: oklch(0.7 0.085 65);
 
+  --color-terra-200: oklch(0.9 0.04 55);
   --color-terra-300: oklch(0.8 0.08 50);
   --color-terra-500: oklch(0.64 0.12 45);
   --color-terra-700: oklch(0.52 0.12 40);
@@ -35,6 +36,8 @@
   --color-espresso-800: oklch(0.31 0.025 50);
   --color-espresso-900: oklch(0.235 0.018 50);
 
+  --color-olive-100: oklch(0.93 0.025 125);
+  --color-olive-200: oklch(0.86 0.05 125);
   --color-olive-500: oklch(0.56 0.08 125);
   --color-olive-700: oklch(0.42 0.065 125);
 
