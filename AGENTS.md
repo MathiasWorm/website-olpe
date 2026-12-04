@@ -30,10 +30,15 @@ Den Dev-Server im Hintergrund starten: `npx astro dev --background`
 
 ```
 src/
-  layouts/BaseLayout.astro   # HTML-Gerüst, SEO-/OG-Meta, globales CSS
+  assets/photos/             # Fotos der Wohnung – NICHT committet (gitignored)
+  components/                # Hero, Gallery, Testimonials, BookingCta, …
+  data/                      # Stammdaten: apartment.ts, photos.ts, reviews.ts
+  layouts/                   # BaseLayout (HTML/SEO), LegalLayout
+  lib/holidu.ts              # Links zum Holidu-Inserat (checkin/checkout/adults)
+  lib/photos.ts              # Foto-Lookup, Platzhalter wenn Datei fehlt
   lib/url.ts                 # url()-Helper für base-sichere interne Links
   pages/                     # Dateibasiertes Routing
-  styles/global.css          # Tailwind-Einstieg und Theme
+  styles/global.css          # Tailwind-Einstieg und Theme (Farben, Fonts)
 public/                      # Statische Dateien, unverändert ausgeliefert
 .github/workflows/           # ci.yml (PR-Checks), deploy.yml (GitHub Pages)
 ```
@@ -69,6 +74,13 @@ public/                      # Statische Dateien, unverändert ausgeliefert
 - Semantisches HTML, genau eine `<h1>` pro Seite, `alt`-Texte für alle Bilder.
 - Jede Seite übergibt `title` und `description` an `BaseLayout`.
 - Bilder über `astro:assets` (`<Image />`) einbinden, nicht als rohe `<img>` aus `/public`.
+- Fotos der Wohnung immer über `Photo.astro` + `src/data/photos.ts` einbinden. Fotos werden
+  nicht committet; der Build muss auch ohne sie funktionieren (Platzhalter).
+
+### Bewertungen
+
+- Nur echte, verifizierte Gästebewertungen in `src/data/reviews.ts` eintragen – niemals
+  Bewertungen erfinden oder umformulieren (UWG). Übersetzungen als solche kennzeichnen.
 
 ## Git-Workflow
 

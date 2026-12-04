@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 # Claude Code (lokale, persönliche Einstellungen)
 .claude/settings.local.json
+
+# Lokale Fotos (werden nicht committet)
+temp/
+src/assets/photos/*
+!src/assets/photos/README.md

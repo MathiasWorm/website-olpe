@@ -13,3 +13,7 @@
 - Node wird über `fnm` bereitgestellt. Falls `node` nicht gefunden wird: `eval "$(fnm env)"`
   vor den Befehl setzen.
 - Nur committen oder pushen, wenn der Nutzer darum bittet.
+- **Commits kleinteilig halten:** Jeder Commit enthält genau eine logische Änderung
+  (z. B. Farbschema, neue Bilder, Inhaltskorrektur getrennt). Umfangreiche Änderungen werden
+  vor dem Commit in mehrere thematische Commits aufgeteilt; jeder Commit muss für sich
+  `npm run verify` bestehen.

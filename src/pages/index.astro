@@ -1,18 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import Gallery from '../components/Gallery.astro';
+import Testimonials from '../components/Testimonials.astro';
+import GoodToKnow from '../components/GoodToKnow.astro';
+import BookingCta from '../components/BookingCta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { apartment } from '../data/apartment';
 ---
 
 <BaseLayout
-  title="Ferienwohnung in Olpe"
-  description="Ferienwohnung in Olpe im Sauerland – nahe am Biggesee."
+  title={`${apartment.name} ${apartment.tagline} – Ferienwohnung in Olpe am Biggesee`}
+  description="Moderne Ferienwohnung in Olpe für bis zu 6 Gäste: 120 m², Dachterrasse, zwei Bäder mit Whirlpool, ruhig und zentral nahe dem Biggesee. Jetzt Verfügbarkeit prüfen."
 >
-  <main class="mx-auto flex max-w-3xl flex-col gap-6 px-6 py-24">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
-      Ferienwohnung in Olpe
-    </h1>
-    <p class="text-lg text-stone-600">
-      Die Website befindet sich im Aufbau. Hier entsteht bald alles rund um
-      unsere Ferienwohnung im Sauerland.
-    </p>
+  <SiteHeader />
+  <main>
+    <Hero />
+    <Gallery />
+    <Testimonials />
+    <GoodToKnow />
   </main>
+  <SiteFooter />
+  <BookingCta />
 </BaseLayout>

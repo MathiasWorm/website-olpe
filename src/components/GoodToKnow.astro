@@ -1,0 +1,42 @@
+---
+import { apartment } from '../data/apartment';
+---
+
+<section id="gut-zu-wissen" class="bg-cream-100 py-20 sm:py-24">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2">
+    <div>
+      <p class="text-sm font-semibold tracking-widest text-terra-700 uppercase">
+        Ausstattung
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-semibold text-espresso-900">
+        Highlights der Wohnung
+      </h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {apartment.highlights.map((item) => (
+          <li class="flex gap-3 text-stone-700">
+            <span class="mt-0.5 text-olive-700" aria-hidden="true">
+              ✓
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="text-sm font-semibold tracking-widest text-terra-700 uppercase">
+        Gut zu wissen
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-semibold text-espresso-900">
+        Hausregeln
+      </h2>
+      <dl class="mt-6 divide-y divide-cream-200 rounded-2xl bg-white px-6">
+        {apartment.houseRules.map((rule) => (
+          <div class="flex justify-between gap-4 py-3">
+            <dt class="text-stone-600">{rule.label}</dt>
+            <dd class="font-medium text-espresso-900">{rule.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

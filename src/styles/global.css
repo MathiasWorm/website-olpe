@@ -1,1 +1,56 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+  /*
+   * Farbkonzept aus den Wohnungsfotos abgeleitet:
+   * Cream/Oak = weiße Wände & helles Eichenholz, Terra = Terrakotta-Akzente
+   * (Bettwäsche, Handtücher, Mosaik), Espresso = dunkles Leder, Olive = Garten.
+   */
+  --color-cream-50: oklch(0.985 0.006 80);
+  --color-cream-100: oklch(0.965 0.014 75);
+  --color-cream-200: oklch(0.925 0.024 72);
+
+  --color-oak-200: oklch(0.88 0.04 72);
+  --color-oak-300: oklch(0.82 0.065 70);
+  --color-oak-500: oklch(0.7 0.085 65);
+
+  --color-terra-300: oklch(0.8 0.08 50);
+  --color-terra-500: oklch(0.64 0.12 45);
+  --color-terra-700: oklch(0.52 0.12 40);
+  --color-terra-800: oklch(0.45 0.105 38);
+
+  --color-espresso-700: oklch(0.4 0.03 50);
+  --color-espresso-800: oklch(0.31 0.025 50);
+  --color-espresso-900: oklch(0.235 0.018 50);
+
+  --color-olive-500: oklch(0.56 0.08 125);
+  --color-olive-700: oklch(0.42 0.065 125);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terra-500);
+    outline-offset: 3px;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.75);
+    backdrop-filter: blur(4px);
+  }
+}
