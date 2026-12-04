@@ -28,6 +28,7 @@ const src = getPhoto(photo.file);
     widths={widths}
     sizes={sizes}
     formats={['avif', 'webp']}
+    fallbackFormat="jpg"
     class={className}
     loading={priority ? 'eager' : 'lazy'}
     fetchpriority={priority ? 'high' : 'auto'}
