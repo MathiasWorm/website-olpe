@@ -1,0 +1,42 @@
+---
+import Photo from './Photo.astro';
+import type { SpaceCard } from '../data/photos';
+import { floors } from '../data/floorplan';
+
+interface Props {
+  space: SpaceCard;
+  /** Link zur großen Version (Fallback ohne JavaScript) */
+  href: string;
+  /** Position in der Lightbox */
+  index: number;
+}
+
+const { space, href, index } = Astro.props;
+
+const floor = floors.find((f) => f.rooms.some((r) => r.id === space.roomId));
+const meta = [space.tag, floor?.id === 'og' ? '1. OG' : floor && 'Dachgeschoss']
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<figure class="group">
+  <a
+    href={href}
+    data-lightbox-index={index}
+    class="block aspect-[4/3] overflow-hidden rounded-2xl"
+    aria-label={`${space.photo.caption} – Großansicht öffnen`}
+  >
+    <Photo
+      photo={space.photo}
+      widths={[400, 800, 1200]}
+      sizes="(min-width: 768px) 33vw, 85vw"
+      class="size-full object-cover transition duration-700 group-hover:scale-[1.03]"
+    />
+  </a>
+  <figcaption class="mt-3 px-1">
+    <span class="block font-display text-lg font-semibold text-espresso-900">
+      {space.title}
+    </span>
+    <span class="text-sm text-stone-500">{meta}</span>
+  </figcaption>
+</figure>

@@ -1,19 +1,33 @@
 ---
 import { getImage } from 'astro:assets';
-import Photo from './Photo.astro';
-import { galleryPhotos } from '../data/photos';
+import SpaceCard from './SpaceCard.astro';
+import { galleryPhotos, sharedSpaces, sleepingSpaces } from '../data/photos';
 import { getPhoto } from '../lib/photos';
 
-// Große Version für die Lightbox; ohne Foto bleibt der Link leer.
-const items = await Promise.all(
+// Große Versionen für die Lightbox; ohne Foto bleibt der Eintrag leer.
+const lightbox = await Promise.all(
   galleryPhotos.map(async (photo) => {
     const src = getPhoto(photo.file);
     const large = src
       ? await getImage({ src, width: 1920, format: 'webp' })
       : undefined;
-    return { photo, href: large?.src };
+    return { src: large?.src ?? '', alt: photo.alt, caption: photo.caption };
   }),
 );
+const indexOf = (file: string) =>
+  galleryPhotos.findIndex((photo) => photo.file === file);
+const hrefOf = (file: string) => lightbox[indexOf(file)]?.src || '#galerie';
+
+const groups = [
+  {
+    title: 'Gemeinsam erleben',
+    spaces: sharedSpaces,
+  },
+  {
+    title: 'Schlafen – Platz für bis zu sechs',
+    spaces: sleepingSpaces,
+  },
+];
 ---
 
 <section id="galerie" class="bg-cream-50 py-20 sm:py-28">
@@ -26,52 +40,44 @@ const items = await Promise.all(
         Was Sie erwartet
       </h2>
       <p class="mt-4 text-lg text-stone-600">
-        120 m² auf zwei Etagen, hell und modern eingerichtet – mit Dachterrasse,
-        zwei Bädern und Platz für bis zu sechs Gäste.
+        Hell, modern und mit viel Platz – auf zwei Etagen.
       </p>
     </div>
 
-    <ul
-      class="mt-12 grid auto-rows-[14rem] grid-cols-2 gap-3 sm:auto-rows-[16rem] md:grid-cols-4 md:gap-4"
-      data-gallery
-    >
-      {items.map(({ photo, href }, i) => (
-        <li
-          class:list={[
-            'group relative overflow-hidden rounded-2xl',
-            i === 0 && 'col-span-2 row-span-2',
-            i === 5 && 'col-span-2',
-          ]}
-        >
-          <a
-            href={href ?? '#galerie'}
-            data-lightbox-item
-            data-caption={photo.caption}
-            data-alt={photo.alt}
-            class="block size-full"
-            aria-label={`${photo.caption} – Großansicht öffnen`}
-          >
-            <Photo
-              photo={photo}
-              widths={[400, 800, 1200]}
-              sizes={
-                i === 0
-                  ? '(min-width: 768px) 50vw, 100vw'
-                  : '(min-width: 768px) 25vw, 50vw'
-              }
-              class="size-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-10 text-sm font-medium text-white opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
-              {photo.caption}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    {groups.map((group, g) => (
+      <div class:list={[g === 0 ? 'mt-14' : 'mt-16']}>
+        <h3 class="font-display text-2xl font-semibold text-espresso-900">
+          {group.title}
+        </h3>
+        <ul class="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+          {group.spaces.map((space) => (
+            <li class="w-[85%] flex-none snap-start sm:w-[45%] md:w-auto">
+              <SpaceCard
+                space={space}
+                href={hrefOf(space.photo.file)}
+                index={indexOf(space.photo.file)}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <div class="mt-12 flex justify-center">
+      <button
+        type="button"
+        data-lightbox-open
+        class="inline-flex items-center gap-2 rounded-full bg-espresso-900/[0.06] px-6 py-3 font-semibold text-espresso-900 ring-1 ring-espresso-900/10 transition hover:bg-espresso-900/10"
+      >
+        Alle {galleryPhotos.length} Fotos ansehen
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
   </div>
 
   <dialog
     data-lightbox
+    data-items={JSON.stringify(lightbox)}
     class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/80"
     aria-label="Bildergalerie"
   >
@@ -114,32 +120,45 @@ const items = await Promise.all(
 </section>
 
 <script>
+  interface LightboxItem {
+    src: string;
+    alt: string;
+    caption: string;
+  }
+
   const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
   const img = dialog?.querySelector<HTMLImageElement>('[data-lightbox-img]');
   const caption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
-  const links = [
-    ...document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-item]'),
-  ].filter((a) => !a.getAttribute('href')?.startsWith('#'));
+  // Fotos ohne Datei (Platzhalter) werden übersprungen.
+  const all: LightboxItem[] = JSON.parse(dialog?.dataset.items ?? '[]');
+  const items = all.filter((item) => item.src);
   let current = 0;
 
   function show(index: number) {
-    if (!dialog || !img || !caption || links.length === 0) return;
-    current = (index + links.length) % links.length;
-    const link = links[current];
-    if (!link) return;
-    img.src = link.href;
-    img.alt = link.dataset.alt ?? '';
-    caption.textContent = `${link.dataset.caption ?? ''} · ${current + 1} / ${links.length}`;
+    if (!dialog || !img || !caption || items.length === 0) return;
+    current = (index + items.length) % items.length;
+    const item = items[current];
+    if (!item) return;
+    img.src = item.src;
+    img.alt = item.alt;
+    caption.textContent = `${item.caption} · ${current + 1} / ${items.length}`;
     if (!dialog.open) dialog.showModal();
   }
 
-  links.forEach((link, i) =>
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      show(i);
-    }),
-  );
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-lightbox-index]')
+    .forEach((link) =>
+      link.addEventListener('click', (event) => {
+        const item = all[Number(link.dataset.lightboxIndex)];
+        if (!item?.src) return;
+        event.preventDefault();
+        show(items.indexOf(item));
+      }),
+    );
 
+  document
+    .querySelector('[data-lightbox-open]')
+    ?.addEventListener('click', () => show(0));
   dialog
     ?.querySelector('[data-lightbox-close]')
     ?.addEventListener('click', () => dialog.close());
