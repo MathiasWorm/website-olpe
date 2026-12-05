@@ -75,6 +75,9 @@ public/                      # Statische Dateien, unverändert ausgeliefert
 
 - Semantisches HTML, genau eine `<h1>` pro Seite, `alt`-Texte für alle Bilder.
 - Jede Seite übergibt `title` und `description` an `BaseLayout`.
+- Strukturierte Daten (`src/lib/structured-data.ts`), `robots.txt` und `llms.txt`
+  (`src/pages/*.txt.ts`) werden beim Build aus `src/data/` erzeugt. Dort nur Angaben
+  aufnehmen, die auch sichtbar auf der Seite stehen (keine erfundenen Fakten, keine genaue Adresse).
 - Bilder über `astro:assets` (`<Image />`) einbinden, nicht als rohe `<img>` aus `/public`.
 - Fotos der Wohnung immer über `Photo.astro` + `src/data/photos.ts` einbinden.
 - Neue Fotos nie direkt committen: Original nach `temp/` (gitignored), dann
