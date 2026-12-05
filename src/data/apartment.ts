@@ -96,6 +96,11 @@ export const apartment = {
         'Die Anreise ist zwischen 15:00 und 20:00\u00a0Uhr möglich, die Abreise bis 11:00\u00a0Uhr.',
     },
     {
+      question: 'Was wird in der Wohnung gestellt?',
+      answer:
+        'Bettwäsche und Handtücher sind vorhanden, ebenso ein Föhn, Handseife, Waschpulver und Geschirrspülmittel. Im Büro steht Ihnen zudem ein Monitor zur Verfügung.',
+    },
+    {
       question: 'Darf ich mein Haustier mitbringen?',
       answer: 'Leider nein. Haustiere sind in der Wohnung nicht erlaubt.',
     },
