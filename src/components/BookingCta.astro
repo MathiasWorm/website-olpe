@@ -1,6 +1,10 @@
 ---
-import { apartment } from '../data/apartment';
+import { apartment, rating } from '../data/apartment';
 import { holiduUrl } from '../lib/holidu';
+
+const ratingScore = rating.score.toLocaleString('de-DE', {
+  minimumFractionDigits: 1,
+});
 
 const guestOptions = Array.from(
   { length: apartment.maxGuests },
@@ -11,17 +15,30 @@ const guestOptions = Array.from(
 <!-- Mitlaufende Leiste: erscheint, sobald der Hero aus dem Bild gescrollt ist. -->
 <div
   data-sticky-cta
-  class="pointer-events-none fixed inset-x-0 bottom-0 z-30 translate-y-full p-3 opacity-0 transition duration-300 data-visible:pointer-events-auto data-visible:translate-y-0 data-visible:opacity-100 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:p-0"
+  class="group pointer-events-none fixed inset-x-0 bottom-3 z-30 mx-auto w-[min(42rem,calc(100%-1.5rem))] translate-y-[calc(100%+1.5rem)] opacity-0 transition duration-500 ease-out data-visible:pointer-events-auto data-visible:translate-y-0 data-visible:opacity-100 sm:bottom-6"
 >
-  <div class="flex items-center gap-2 rounded-full bg-white/95 p-2 shadow-2xl ring-1 ring-black/5 backdrop-blur">
-    <p class="hidden pr-2 pl-4 text-sm text-stone-600 md:block">
-      ab <strong class="text-espresso-900">{apartment.priceFrom} €</strong> /
-      Nacht
-    </p>
+  <div class="flex items-center gap-2 rounded-full bg-white/30 p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_20px_50px_-12px_rgb(0_0_0/0.3)] ring-1 ring-white/50 backdrop-blur-xl backdrop-saturate-[1.8] transition-colors duration-500 group-data-dark:bg-espresso-900/40 group-data-dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_20px_50px_-12px_rgb(0_0_0/0.5)] group-data-dark:ring-white/15 sm:gap-4 sm:p-2.5">
+    <div class="hidden flex-1 pl-4 sm:block">
+      <p class="font-semibold text-espresso-900 transition-colors group-data-dark:text-white">
+        ab {apartment.priceFrom} €{' '}
+        <span class="font-normal text-espresso-700 group-data-dark:text-white/70">
+          / Nacht
+        </span>
+      </p>
+      <p class="text-xs text-espresso-700 transition-colors group-data-dark:text-white/70">
+        <span
+          class="text-terra-700 group-data-dark:text-oak-300"
+          aria-hidden="true"
+        >
+          ★
+        </span>
+        {ratingScore} · {rating.label} auf {rating.source}
+      </p>
+    </div>
     <button
       type="button"
       data-open-booking
-      class="flex-1 rounded-full bg-terra-700 px-4 py-3 whitespace-nowrap sm:px-5 text-sm font-semibold text-white transition hover:bg-terra-800 sm:flex-none"
+      class="flex-1 rounded-full bg-terra-700 px-5 py-3.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition hover:bg-terra-800 sm:flex-none sm:px-6"
     >
       Verfügbarkeit prüfen
     </button>
@@ -30,7 +47,7 @@ const guestOptions = Array.from(
       target="_blank"
       rel="noopener"
       data-book-now
-      class="flex-1 rounded-full bg-espresso-800 px-4 py-3 whitespace-nowrap sm:px-5 text-center text-sm font-semibold text-white transition hover:bg-espresso-700 sm:flex-none"
+      class="flex-1 rounded-full bg-espresso-900 px-5 py-3.5 text-center text-sm font-semibold whitespace-nowrap text-white shadow-sm transition hover:bg-espresso-700 group-data-dark:bg-white group-data-dark:text-espresso-900 group-data-dark:hover:bg-cream-100 sm:flex-none sm:px-6"
     >
       Jetzt buchen
     </a>
@@ -196,5 +213,22 @@ const guestOptions = Array.from(
     }).observe(heroCta);
   } else {
     sticky?.setAttribute('data-visible', '');
+  }
+
+  // Über dunklen Bereichen auf dunkles Glas umschalten (nur unterer Bildrand zählt).
+  const darkSections = document.querySelectorAll('[data-cta-dark]');
+  if (sticky && darkSections.length) {
+    const underCta = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) underCta.add(entry.target);
+          else underCta.delete(entry.target);
+        });
+        sticky.toggleAttribute('data-dark', underCta.size > 0);
+      },
+      { rootMargin: '-88% 0px 0px 0px' },
+    );
+    darkSections.forEach((section) => observer.observe(section));
   }
 </script>
