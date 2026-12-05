@@ -9,17 +9,45 @@ import Testimonials from '../Testimonials.astro';
 import Faq from '../Faq.astro';
 import BookingCta from '../BookingCta.astro';
 import SiteFooter from '../SiteFooter.astro';
-import { getLang } from '../../i18n';
+import { getImage } from 'astro:assets';
+import { getLang, localeUrl } from '../../i18n';
 import { useTranslations } from '../../i18n/ui';
+import { galleryPhotos, heroPhoto } from '../../data/photos';
+import { getPhoto } from '../../lib/photos';
+import { homeJsonLd } from '../../lib/structured-data';
 
 // Startseite in der Sprache der aufrufenden Route (/ oder /en/).
-const t = useTranslations(getLang(Astro.currentLocale));
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Strukturierte Daten: Hero-Foto zuerst, dann die ersten Galeriefotos.
+const photoFiles = [
+  heroPhoto,
+  ...galleryPhotos.filter((p) => p !== heroPhoto).slice(0, 5),
+];
+const images = (
+  await Promise.all(
+    photoFiles.map(async (photo) => {
+      const src = getPhoto(photo.file);
+      if (!src) return undefined;
+      const image = await getImage({ src, width: 1600, format: 'jpg' });
+      return new URL(image.src, Astro.site).href;
+    }),
+  )
+).filter((src): src is string => Boolean(src));
+const jsonLd = homeJsonLd({
+  lang,
+  pageUrl: new URL(localeUrl('home', lang), Astro.site).href,
+  homeUrl: new URL(localeUrl('home', 'de'), Astro.site).href,
+  images,
+});
 ---
 
 <BaseLayout
   title={t.meta.homeTitle}
   description={t.meta.homeDescription}
   route="home"
+  jsonLd={[jsonLd]}
 >
   <SiteHeader />
   <main>
