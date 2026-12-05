@@ -33,12 +33,13 @@ Den Dev-Server im Hintergrund starten: `npx astro dev --background`
 src/
   assets/photos/             # Aufbereitete Fotos (JPEG-Master, via photos:optimize)
   components/                # Hero, Gallery, Testimonials, BookingCta, …
-  data/                      # Stammdaten: apartment.ts, photos.ts, reviews.ts
+  data/                      # Stammdaten: apartment.ts, photos.ts, reviews.ts (Texte als { de, en })
+  i18n/                      # Sprachen, Routen je Sprache (index.ts), UI-Texte (ui.ts)
   layouts/                   # BaseLayout (HTML/SEO), LegalLayout
   lib/holidu.ts              # Links zum Holidu-Inserat (checkin/checkout/adults)
   lib/photos.ts              # Foto-Lookup, Platzhalter wenn Datei fehlt
   lib/url.ts                 # url()-Helper für base-sichere interne Links
-  pages/                     # Dateibasiertes Routing
+  pages/                     # Dateibasiertes Routing (Deutsch im Root, Englisch unter en/)
   styles/global.css          # Tailwind-Einstieg und Theme (Farben, Fonts)
 public/                      # Statische Dateien, unverändert ausgeliefert
 .github/workflows/           # ci.yml (PR-Checks), deploy.yml (GitHub Pages)
@@ -79,6 +80,17 @@ public/                      # Statische Dateien, unverändert ausgeliefert
 - Neue Fotos nie direkt committen: Original nach `temp/` (gitignored), dann
   `npm run photos:optimize -- temp` (max. 2400 px, mozjpeg, ohne EXIF/GPS). Nur das
   Ergebnis in `src/assets/photos/` wird committet. Details: `src/assets/photos/README.md`.
+
+### Mehrsprachigkeit (Deutsch / Englisch)
+
+- Deutsch ist Standard und liegt ohne Präfix unter `/`, Englisch unter `/en/`
+  (Astro-`i18n`-Routing, rein statisch).
+- Keine Texte direkt in Komponenten: Oberflächentexte in `src/i18n/ui.ts` (die englische
+  Fassung muss dieselbe Form haben wie die deutsche), Inhalte in `src/data/` als `{ de, en }`.
+- Komponenten ermitteln die Sprache über `getLang(Astro.currentLocale)`.
+- Neue Seiten mit Übersetzung in `routes` (`src/i18n/index.ts`) eintragen und über
+  `localeUrl()` verlinken; `BaseLayout` erzeugt daraus die `hreflang`-Verweise.
+- Englische Rechtstexte sind Übersetzungen; maßgeblich ist die deutsche Fassung.
 
 ### Bewertungen
 
