@@ -1,13 +1,28 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+import { provider } from '../data/legal';
 ---
 
 <LegalLayout
   title="Impressum"
   description="Impressum der Ferienwohnung Welcome in Olpe."
 >
-  <p class="rounded-xl bg-terra-300/30 p-4 text-sm">
-    <strong>Entwurf:</strong> Die Angaben nach § 5 DDG (Name, Anschrift,
-    Kontakt) werden noch ergänzt.
+  <h2 class="pt-4 font-display text-2xl font-semibold text-espresso-900">
+    Angaben gemäß § 5 DDG
+  </h2>
+  <address class="not-italic">
+    {provider.name}
+    <br />
+    {provider.city}
+  </address>
+
+  <h2 class="pt-4 font-display text-2xl font-semibold text-espresso-900">
+    Kontakt
+  </h2>
+  <p>
+    E-Mail:{' '}
+    <a class="text-terra-700 underline" href={`mailto:${provider.email}`}>
+      {provider.email}
+    </a>
   </p>
 </LegalLayout>

@@ -1,6 +1,10 @@
 ---
-import { apartment } from '../data/apartment';
+import { apartment, rating } from '../data/apartment';
 import { holiduUrl } from '../lib/holidu';
+
+const ratingScore = rating.score.toLocaleString('de-DE', {
+  minimumFractionDigits: 1,
+});
 
 const guestOptions = Array.from(
   { length: apartment.maxGuests },
@@ -11,17 +15,30 @@ const guestOptions = Array.from(
 <!-- Mitlaufende Leiste: erscheint, sobald der Hero aus dem Bild gescrollt ist. -->
 <div
   data-sticky-cta
-  class="pointer-events-none fixed inset-x-0 bottom-0 z-30 translate-y-full p-3 opacity-0 transition duration-300 data-visible:pointer-events-auto data-visible:translate-y-0 data-visible:opacity-100 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:p-0"
+  class="group pointer-events-none fixed inset-x-0 bottom-3 z-30 mx-auto w-[min(42rem,calc(100%-1.5rem))] translate-y-[calc(100%+1.5rem)] opacity-0 transition duration-500 ease-out data-visible:pointer-events-auto data-visible:translate-y-0 data-visible:opacity-100 sm:bottom-6"
 >
-  <div class="flex items-center gap-2 rounded-full bg-white/95 p-2 shadow-2xl ring-1 ring-black/5 backdrop-blur">
-    <p class="hidden pr-2 pl-4 text-sm text-stone-600 md:block">
-      ab <strong class="text-espresso-900">{apartment.priceFrom} €</strong> /
-      Nacht
-    </p>
+  <div class="flex items-center gap-2 rounded-full bg-white/30 p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_20px_50px_-12px_rgb(0_0_0/0.3)] ring-1 ring-white/50 backdrop-blur-xl backdrop-saturate-[1.8] transition-colors duration-500 group-data-dark:bg-espresso-900/40 group-data-dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_20px_50px_-12px_rgb(0_0_0/0.5)] group-data-dark:ring-white/15 sm:gap-4 sm:p-2.5">
+    <div class="hidden flex-1 pl-4 sm:block">
+      <p class="font-semibold text-espresso-900 transition-colors group-data-dark:text-white">
+        ab {apartment.priceFrom} €{' '}
+        <span class="font-normal text-espresso-700 group-data-dark:text-white/70">
+          / Nacht
+        </span>
+      </p>
+      <p class="text-xs text-espresso-700 transition-colors group-data-dark:text-white/70">
+        <span
+          class="text-terra-700 group-data-dark:text-oak-300"
+          aria-hidden="true"
+        >
+          ★
+        </span>
+        {ratingScore} · {rating.label} auf {rating.source}
+      </p>
+    </div>
     <button
       type="button"
       data-open-booking
-      class="flex-1 rounded-full bg-terra-700 px-4 py-3 whitespace-nowrap sm:px-5 text-sm font-semibold text-white transition hover:bg-terra-800 sm:flex-none"
+      class="flex-1 rounded-full bg-terra-700 px-5 py-3.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition hover:bg-terra-800 sm:flex-none sm:px-6"
     >
       Verfügbarkeit prüfen
     </button>
@@ -30,28 +47,30 @@ const guestOptions = Array.from(
       target="_blank"
       rel="noopener"
       data-book-now
-      class="flex-1 rounded-full bg-espresso-800 px-4 py-3 whitespace-nowrap sm:px-5 text-center text-sm font-semibold text-white transition hover:bg-espresso-700 sm:flex-none"
+      class="flex-1 rounded-full bg-espresso-900 px-5 py-3.5 text-center text-sm font-semibold whitespace-nowrap text-white shadow-sm transition hover:bg-espresso-700 group-data-dark:bg-white group-data-dark:text-espresso-900 group-data-dark:hover:bg-cream-100 sm:flex-none sm:px-6"
     >
       Jetzt buchen
     </a>
   </div>
 </div>
 
+<!-- Buchungsdialog im Glas-Design mit eigenem Kalender (deutsches Datumsformat). -->
 <dialog
   data-booking-dialog
   aria-labelledby="booking-title"
-  class="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl bg-white p-0 shadow-2xl"
+  class="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(27rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[2rem] bg-white/65 p-0 text-espresso-900 shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_30px_80px_-20px_rgb(0_0_0/0.45)] ring-1 ring-white/60 backdrop-blur-2xl backdrop-saturate-[1.8] backdrop:bg-espresso-900/30 backdrop:backdrop-blur-[2px]"
 >
-  <form method="dialog" data-booking-form class="flex flex-col gap-5 p-7">
+  <form
+    method="dialog"
+    data-booking-form
+    class="flex flex-col gap-4 p-5 sm:p-6"
+  >
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h2
-          id="booking-title"
-          class="font-display text-2xl font-semibold text-espresso-900"
-        >
+        <h2 id="booking-title" class="font-display text-2xl font-semibold">
           Verfügbarkeit prüfen
         </h2>
-        <p class="mt-1 text-sm text-stone-600">
+        <p class="mt-1 text-sm text-espresso-700">
           Wählen Sie Ihren Zeitraum – Preis und Verfügbarkeit sehen Sie direkt
           bei Holidu.
         </p>
@@ -60,39 +79,75 @@ const guestOptions = Array.from(
         type="submit"
         value="cancel"
         formnovalidate
-        class="grid size-9 shrink-0 place-items-center rounded-full text-xl text-stone-500 hover:bg-stone-100"
+        class="grid size-9 shrink-0 place-items-center rounded-full bg-white/50 text-xl text-espresso-700 ring-1 ring-white/70 transition hover:bg-white/80"
         aria-label="Schließen"
       >
         ×
       </button>
     </div>
 
-    <div class="grid grid-cols-2 gap-3">
-      <label class="flex flex-col gap-1 text-sm font-medium text-stone-700">
-        Anreise
-        <input
-          type="date"
-          name="checkin"
-          required
-          class="rounded-xl border border-stone-300 px-3 py-2.5 text-base"
-        />
-      </label>
-      <label class="flex flex-col gap-1 text-sm font-medium text-stone-700">
-        Abreise
-        <input
-          type="date"
-          name="checkout"
-          required
-          class="rounded-xl border border-stone-300 px-3 py-2.5 text-base"
-        />
-      </label>
+    <!-- Anreise / Abreise: zeigen die Auswahl, steuern, welches Datum als Nächstes gewählt wird -->
+    <div class="grid grid-cols-2 gap-1 rounded-2xl bg-white/40 p-1 ring-1 ring-white/70">
+      {[
+        { field: 'checkin', label: 'Anreise' },
+        { field: 'checkout', label: 'Abreise' },
+      ].map(({ field, label }) => (
+        <button
+          type="button"
+          data-field={field}
+          class="rounded-xl px-3 py-2 text-left transition data-active:bg-white/90 data-active:shadow-sm"
+        >
+          <span class="block text-xs font-medium text-espresso-700">
+            {label}
+          </span>
+          <span
+            data-display={field}
+            class="block text-sm font-semibold whitespace-nowrap sm:text-base"
+          >
+            Datum wählen
+          </span>
+        </button>
+      ))}
+    </div>
+    <input type="hidden" name="checkin" />
+    <input type="hidden" name="checkout" />
+
+    <div data-calendar class="rounded-2xl bg-white/40 p-3 ring-1 ring-white/70">
+      <div class="flex items-center justify-between">
+        <button
+          type="button"
+          data-prev-month
+          class="grid size-9 place-items-center rounded-full text-lg transition hover:bg-white/80 disabled:opacity-30 disabled:hover:bg-transparent"
+          aria-label="Vorheriger Monat"
+        >
+          ‹
+        </button>
+        <p data-month-label class="font-semibold" aria-live="polite"></p>
+        <button
+          type="button"
+          data-next-month
+          class="grid size-9 place-items-center rounded-full text-lg transition hover:bg-white/80 disabled:opacity-30 disabled:hover:bg-transparent"
+          aria-label="Nächster Monat"
+        >
+          ›
+        </button>
+      </div>
+      <div
+        class="mt-2 grid grid-cols-7 text-center text-xs font-medium text-espresso-700"
+        aria-hidden="true"
+      >
+        {['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((day) => (
+          <span class="py-1">{day}</span>
+        ))}
+      </div>
+      <div data-days class="grid grid-cols-7 gap-y-1"></div>
     </div>
 
-    <label class="flex flex-col gap-1 text-sm font-medium text-stone-700">
+    <label class="flex items-center justify-between gap-3 text-sm font-medium">
       Gäste
       <select
         name="adults"
-        class="rounded-xl border border-stone-300 px-3 py-2.5 text-base"
+        class="rounded-full bg-white/60 px-4 py-2 text-base ring-1 ring-white/70"
       >
         {guestOptions.map((n) => (
           <option value={n} selected={n === 2}>
@@ -107,11 +162,13 @@ const guestOptions = Array.from(
     <button
       type="submit"
       value="search"
-      class="rounded-full bg-terra-700 px-6 py-3.5 font-semibold text-white transition hover:bg-terra-800"
+      class="rounded-full bg-terra-700 px-6 py-3.5 font-semibold text-white shadow-sm transition hover:bg-terra-800"
     >
-      Preise &amp; Verfügbarkeit auf Holidu ansehen
+      <span data-submit-label>
+        Preise &amp; Verfügbarkeit auf Holidu ansehen
+      </span>
     </button>
-    <p class="text-center text-xs text-stone-500">
+    <p class="text-center text-xs text-espresso-700">
       Die Buchung wird sicher über Holidu abgewickelt und öffnet sich in einem
       neuen Tab.
     </p>
@@ -121,6 +178,8 @@ const guestOptions = Array.from(
 <script>
   import { holiduUrl } from '../lib/holidu';
 
+  type Field = 'checkin' | 'checkout';
+
   const dialog = document.querySelector<HTMLDialogElement>(
     '[data-booking-dialog]',
   );
@@ -129,32 +188,170 @@ const guestOptions = Array.from(
   const checkin = form?.querySelector<HTMLInputElement>('[name="checkin"]');
   const checkout = form?.querySelector<HTMLInputElement>('[name="checkout"]');
   const adults = form?.querySelector<HTMLSelectElement>('[name="adults"]');
+  const daysGrid = form?.querySelector<HTMLElement>('[data-days]');
+  const monthLabel = form?.querySelector<HTMLElement>('[data-month-label]');
+  const prevMonth = form?.querySelector<HTMLButtonElement>('[data-prev-month]');
+  const nextMonth = form?.querySelector<HTMLButtonElement>('[data-next-month]');
+  const submitLabel = form?.querySelector<HTMLElement>('[data-submit-label]');
+  const fieldButtons =
+    form?.querySelectorAll<HTMLButtonElement>('[data-field]');
 
+  const MAX_MONTHS_AHEAD = 18;
   const isoDate = (d: Date) => d.toLocaleDateString('sv-SE'); // YYYY-MM-DD, lokale Zeit
-  const addDays = (iso: string, days: number) => {
-    const d = new Date(`${iso}T12:00:00`);
-    d.setDate(d.getDate() + days);
-    return isoDate(d);
-  };
-
-  const today = isoDate(new Date());
-  if (checkin && checkout) {
-    checkin.min = today;
-    checkout.min = addDays(today, 1);
-    checkin.addEventListener('change', () => {
-      if (!checkin.value) return;
-      checkout.min = addDays(checkin.value, 1);
-      if (!checkout.value || checkout.value <= checkin.value) {
-        checkout.value = addDays(checkin.value, 7);
-      }
+  const parse = (iso: string) => new Date(`${iso}T12:00:00`);
+  const formatShort = (iso: string) =>
+    parse(iso).toLocaleDateString('de-DE', {
+      weekday: 'short',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
     });
+  const formatLong = (d: Date) =>
+    d.toLocaleDateString('de-DE', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  const nightsBetween = (from: string, to: string) =>
+    Math.round((parse(to).getTime() - parse(from).getTime()) / 86_400_000);
+
+  const now = new Date();
+  const today = isoDate(now);
+  const firstMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  let viewMonth = new Date(firstMonth);
+  let start: string | null = null;
+  let end: string | null = null;
+  let picking: Field = 'checkin';
+
+  const monthOffset = (d: Date) =>
+    (d.getFullYear() - firstMonth.getFullYear()) * 12 +
+    d.getMonth() -
+    firstMonth.getMonth();
+
+  function renderDays() {
+    if (!daysGrid || !monthLabel) return;
+    monthLabel.textContent = viewMonth.toLocaleDateString('de-DE', {
+      month: 'long',
+      year: 'numeric',
+    });
+    if (prevMonth) prevMonth.disabled = monthOffset(viewMonth) <= 0;
+    if (nextMonth)
+      nextMonth.disabled = monthOffset(viewMonth) >= MAX_MONTHS_AHEAD;
+
+    const year = viewMonth.getFullYear();
+    const month = viewMonth.getMonth();
+    const leading = (new Date(year, month, 1).getDay() + 6) % 7; // Montag zuerst
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells: HTMLElement[] = [];
+
+    for (let i = 0; i < leading; i++)
+      cells.push(document.createElement('span'));
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(year, month, day, 12);
+      const iso = isoDate(date);
+      const disabled =
+        iso < today || (picking === 'checkout' && !!start && iso <= start);
+      const isEdge = iso === start || iso === end;
+      const inRange = !!start && !!end && iso >= start && iso <= end;
+
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.dataset.date = iso;
+      cell.disabled = iso < today;
+      cell.setAttribute('aria-label', formatLong(date));
+      cell.setAttribute('aria-pressed', String(isEdge));
+      cell.className = [
+        'h-10 text-sm disabled:cursor-default',
+        inRange ? 'bg-terra-700/15' : '',
+        inRange && iso === start ? 'rounded-l-full' : '',
+        inRange && iso === end ? 'rounded-r-full' : '',
+      ].join(' ');
+
+      const label = document.createElement('span');
+      label.textContent = String(day);
+      label.className = [
+        'mx-auto grid size-10 place-items-center rounded-full transition',
+        isEdge
+          ? 'bg-terra-700 font-semibold text-white shadow-sm'
+          : disabled
+            ? 'text-espresso-900/30'
+            : 'hover:bg-white/90',
+        !isEdge && iso === today ? 'font-bold text-terra-700' : '',
+      ].join(' ');
+      cell.append(label);
+      cells.push(cell);
+    }
+    daysGrid.replaceChildren(...cells);
   }
+
+  function sync() {
+    if (checkin) checkin.value = start ?? '';
+    if (checkout) checkout.value = end ?? '';
+    form?.querySelectorAll<HTMLElement>('[data-display]').forEach((el) => {
+      const value = el.dataset.display === 'checkin' ? start : end;
+      el.textContent = value ? formatShort(value) : 'Datum wählen';
+    });
+    fieldButtons?.forEach((button) =>
+      button.toggleAttribute('data-active', button.dataset.field === picking),
+    );
+    if (submitLabel) {
+      const nights = start && end ? nightsBetween(start, end) : 0;
+      submitLabel.textContent = nights
+        ? `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'} auf Holidu ansehen`
+        : 'Preise & Verfügbarkeit auf Holidu ansehen';
+    }
+    renderDays();
+  }
+
+  daysGrid?.addEventListener('click', (event) => {
+    const cell = (event.target as HTMLElement).closest<HTMLButtonElement>(
+      'button[data-date]',
+    );
+    const iso = cell?.dataset.date;
+    if (!iso || cell.disabled) return;
+    if (picking === 'checkout' && start && iso > start) {
+      end = iso;
+      picking = 'checkin';
+    } else {
+      start = iso;
+      end = null;
+      picking = 'checkout';
+    }
+    error?.classList.add('hidden');
+    sync();
+  });
+
+  fieldButtons?.forEach((button) =>
+    button.addEventListener('click', () => {
+      const field = button.dataset.field as Field;
+      picking = field === 'checkout' && !start ? 'checkin' : field;
+      const shown = picking === 'checkin' ? start : (end ?? start);
+      if (shown) {
+        const d = parse(shown);
+        viewMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+      }
+      sync();
+    }),
+  );
+
+  prevMonth?.addEventListener('click', () => {
+    viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, 1);
+    renderDays();
+  });
+  nextMonth?.addEventListener('click', () => {
+    viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 1);
+    renderDays();
+  });
+
+  sync();
 
   document.querySelectorAll('[data-open-booking]').forEach((button) =>
     button.addEventListener('click', () => {
       error?.classList.add('hidden');
       dialog?.showModal();
-      checkin?.focus();
+      fieldButtons?.[0]?.focus();
     }),
   );
 
@@ -167,13 +364,11 @@ const guestOptions = Array.from(
       .submitter as HTMLButtonElement | null;
     if (submitter?.value === 'cancel') return;
     event.preventDefault();
-    if (
-      !checkin?.value ||
-      !checkout?.value ||
-      checkout.value <= checkin.value
-    ) {
+    if (!checkin?.value || !checkout?.value) {
       if (error) {
-        error.textContent = 'Bitte wählen Sie eine Abreise nach der Anreise.';
+        error.textContent = checkin?.value
+          ? 'Bitte wählen Sie Ihre Abreise.'
+          : 'Bitte wählen Sie Ihre Anreise.';
         error.classList.remove('hidden');
       }
       return;
@@ -196,5 +391,22 @@ const guestOptions = Array.from(
     }).observe(heroCta);
   } else {
     sticky?.setAttribute('data-visible', '');
+  }
+
+  // Über dunklen Bereichen auf dunkles Glas umschalten (nur unterer Bildrand zählt).
+  const darkSections = document.querySelectorAll('[data-cta-dark]');
+  if (sticky && darkSections.length) {
+    const underCta = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) underCta.add(entry.target);
+          else underCta.delete(entry.target);
+        });
+        sticky.toggleAttribute('data-dark', underCta.size > 0);
+      },
+      { rootMargin: '-88% 0px 0px 0px' },
+    );
+    darkSections.forEach((section) => observer.observe(section));
   }
 </script>
