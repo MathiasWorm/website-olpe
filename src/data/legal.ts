@@ -1,12 +1,10 @@
 /**
  * Anbieterangaben für Impressum (§ 5 DDG) und Datenschutzerklärung.
- * Platzhalter in eckigen Klammern vor der Veröffentlichung ersetzen.
  */
 export const provider = {
   name: 'Mathias Worm',
-  city: '[PLZ Ort]',
+  city: '22083 Hamburg',
   email: 'info@mathiasworm.de',
-  phone: '[Telefonnummer]',
 } as const;
 
 /** Stand der Datenschutzerklärung */
