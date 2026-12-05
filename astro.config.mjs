@@ -19,8 +19,18 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'ignore',
+  // Deutsch ohne Präfix (/), Englisch unter /en/.
+  i18n: {
+    locales: ['de', 'en'],
+    defaultLocale: 'de',
+    routing: { prefixDefaultLocale: false },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'de', locales: { de: 'de-DE', en: 'en-GB' } },
+    }),
+  ],
 });

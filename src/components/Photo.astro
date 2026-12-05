@@ -2,6 +2,8 @@
 import { Picture } from 'astro:assets';
 import type { PhotoMeta } from '../data/photos';
 import { getPhoto } from '../lib/photos';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
   photo: PhotoMeta;
@@ -19,12 +21,14 @@ const {
   priority = false,
 } = Astro.props;
 const src = getPhoto(photo.file);
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
 {src ? (
   <Picture
     src={src}
-    alt={photo.alt}
+    alt={photo.alt[lang]}
     widths={widths}
     sizes={sizes}
     formats={['avif', 'webp']}
@@ -36,12 +40,12 @@ const src = getPhoto(photo.file);
 ) : (
   <div
     role="img"
-    aria-label={photo.alt}
+    aria-label={photo.alt[lang]}
     class:list={[
       className,
       'grid place-items-center bg-gradient-to-br from-oak-200 to-cream-200 p-4 text-center text-sm text-espresso-800',
     ]}
   >
-    Foto folgt: {photo.caption}
+    {t.gallery.photoPending} {photo.caption[lang]}
   </div>
 )}

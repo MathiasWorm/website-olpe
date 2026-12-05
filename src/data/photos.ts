@@ -1,79 +1,138 @@
+import type { Localized } from '../i18n';
+
 /**
  * Foto-Metadaten. Die Bilddateien selbst liegen in src/assets/photos/
  * und werden nicht committet (siehe src/assets/photos/README.md).
  */
 export interface PhotoMeta {
   file: string;
-  alt: string;
-  caption: string;
+  alt: Localized;
+  caption: Localized;
 }
 
 /** Alle Fotos der Wohnung, einmal definiert und unten zu Gruppen sortiert. */
 const photos = {
   terraceGarden: {
     file: '13-roof-terrace-garden-view.jpg',
-    alt: 'Dachterrasse mit Sonnenschirm und Blick auf den grünen Garten',
-    caption: 'Dachterrasse mit Blick ins Grüne',
+    alt: {
+      de: 'Dachterrasse mit Sonnenschirm und Blick auf den grünen Garten',
+      en: 'Roof terrace with parasol and a view of the green garden',
+    },
+    caption: {
+      de: 'Dachterrasse mit Blick ins Grüne',
+      en: 'Roof terrace overlooking greenery',
+    },
   },
   livingLounge: {
     file: '14-living-room-lounge.jpg',
-    alt: 'Helles Wohnzimmer mit zwei Ledersofas, gelbem Hocker und Couchtisch',
-    caption: 'Wohnzimmer',
+    alt: {
+      de: 'Helles Wohnzimmer mit zwei Ledersofas, gelbem Hocker und Couchtisch',
+      en: 'Bright living room with two leather sofas, a yellow stool and a coffee table',
+    },
+    caption: { de: 'Wohnzimmer', en: 'Living room' },
   },
   livingTv: {
     file: '05-living-room-tv.jpg',
-    alt: 'Wohnzimmer mit Fernseher, Sessel und gelben Akzenten',
-    caption: 'Wohnzimmer mit TV',
+    alt: {
+      de: 'Wohnzimmer mit Fernseher, Sessel und gelben Akzenten',
+      en: 'Living room with TV, armchair and yellow accents',
+    },
+    caption: { de: 'Wohnzimmer mit TV', en: 'Living room with TV' },
   },
   kitchen: {
     file: '01-kitchen-dining.jpg',
-    alt: 'Voll ausgestattete Küche mit Essecke und Eckbank',
-    caption: 'Küche mit Essbereich',
+    alt: {
+      de: 'Voll ausgestattete Küche mit Essecke und Eckbank',
+      en: 'Fully equipped kitchen with dining area and corner bench',
+    },
+    caption: { de: 'Küche mit Essbereich', en: 'Kitchen with dining area' },
   },
   terraceLounge: {
     file: '02-roof-terrace-lounge.jpg',
-    alt: 'Dachterrasse mit Lounge-Sofa, Esstisch und Sonnenschirm',
-    caption: 'Dachterrasse mit Lounge',
+    alt: {
+      de: 'Dachterrasse mit Lounge-Sofa, Esstisch und Sonnenschirm',
+      en: 'Roof terrace with lounge sofa, dining table and parasol',
+    },
+    caption: { de: 'Dachterrasse mit Lounge', en: 'Roof terrace with lounge' },
   },
   bathWhirlpool: {
     file: '11-bathroom-large-whirlpool.jpg',
-    alt: 'Großes Bad mit Eck-Whirlpool, Sternenhimmel und Doppelwaschtisch',
-    caption: 'Großes Bad mit Whirlpool',
+    alt: {
+      de: 'Großes Bad mit Eck-Whirlpool, Sternenhimmel und Doppelwaschtisch',
+      en: 'Large bathroom with corner whirlpool, starry-sky ceiling and double vanity',
+    },
+    caption: {
+      de: 'Großes Bad mit Whirlpool',
+      en: 'Large bathroom with whirlpool',
+    },
   },
   bathMosaic: {
     file: '12-bathroom-large-mosaic.jpg',
-    alt: 'Großes Bad mit Mosaikwand, Whirlpool und Waschtisch',
-    caption: 'Großes Bad mit Mosaikwand',
+    alt: {
+      de: 'Großes Bad mit Mosaikwand, Whirlpool und Waschtisch',
+      en: 'Large bathroom with mosaic wall, whirlpool and vanity',
+    },
+    caption: {
+      de: 'Großes Bad mit Mosaikwand',
+      en: 'Large bathroom with mosaic wall',
+    },
   },
   bathSmall: {
     file: '03-bathroom-small.jpg',
-    alt: 'Zweites Bad mit Dusche, Waschtisch und WC',
-    caption: 'Zweites Bad mit Dusche',
+    alt: {
+      de: 'Zweites Bad mit Dusche, Waschtisch und WC',
+      en: 'Second bathroom with shower, washbasin and toilet',
+    },
+    caption: {
+      de: 'Zweites Bad mit Dusche',
+      en: 'Second bathroom with shower',
+    },
   },
   bedroomAttic: {
     file: '10-bedroom-second-floor.jpg',
-    alt: 'Schlafzimmer unter dem Dach mit Doppelbett und Holzbalken',
-    caption: 'Schlafzimmer im Dachgeschoss',
+    alt: {
+      de: 'Schlafzimmer unter dem Dach mit Doppelbett und Holzbalken',
+      en: 'Top-floor bedroom with double bed and wooden beams',
+    },
+    caption: {
+      de: 'Schlafzimmer im Dachgeschoss',
+      en: 'Bedroom on the top floor',
+    },
   },
   bedroomFirstFloor: {
     file: '06-bedroom-first-floor.jpg',
-    alt: 'Helles Schlafzimmer mit Doppelbett, Kleiderschrank und Schreibtisch',
-    caption: 'Schlafzimmer im 1. OG',
+    alt: {
+      de: 'Helles Schlafzimmer mit Doppelbett, Kleiderschrank und Schreibtisch',
+      en: 'Bright bedroom with double bed, wardrobe and desk',
+    },
+    caption: { de: 'Schlafzimmer im 1. OG', en: 'Bedroom on the first floor' },
   },
   office: {
     file: '09-office-sofa-bed.jpg',
-    alt: 'Büro mit Holzschreibtisch, Monitor und Schlafsofa',
-    caption: 'Büro mit Schlafsofa',
+    alt: {
+      de: 'Büro mit Holzschreibtisch, Monitor und Schlafsofa',
+      en: 'Office with wooden desk, monitor and sofa bed',
+    },
+    caption: { de: 'Büro mit Schlafsofa', en: 'Office with sofa bed' },
   },
   staircase: {
     file: '08-staircase.jpg',
-    alt: 'Helle Holztreppe zwischen den beiden Etagen',
-    caption: 'Treppe zwischen den Etagen',
+    alt: {
+      de: 'Helle Holztreppe zwischen den beiden Etagen',
+      en: 'Bright wooden staircase between the two floors',
+    },
+    caption: {
+      de: 'Treppe zwischen den Etagen',
+      en: 'Staircase between the floors',
+    },
   },
   hallway: {
     file: '07-hallway.jpg',
-    alt: 'Heller Flur mit gemustertem Läufer und Garderobe',
-    caption: 'Flur',
+    alt: {
+      de: 'Heller Flur mit gemustertem Läufer und Garderobe',
+      en: 'Bright hallway with patterned runner and coat rack',
+    },
+    caption: { de: 'Flur', en: 'Hallway' },
   },
 } satisfies Record<string, PhotoMeta>;
 
@@ -83,8 +142,8 @@ export interface SpaceCard {
   photo: PhotoMeta;
   /** Raum-ID aus src/data/floorplan.ts (für die Etage) */
   roomId: string;
-  tag: string;
-  title: string;
+  tag: Localized;
+  title: Localized;
 }
 
 /** „Gemeinsam erleben“: Erlebnisse in den gemeinsamen Räumen. */
@@ -92,20 +151,26 @@ export const sharedSpaces: SpaceCard[] = [
   {
     photo: photos.livingLounge,
     roomId: 'og-living',
-    tag: 'Wohnzimmer',
-    title: 'Gesellige Abende',
+    tag: { de: 'Wohnzimmer', en: 'Living room' },
+    title: { de: 'Gesellige Abende', en: 'Sociable evenings' },
   },
   {
     photo: photos.bathWhirlpool,
     roomId: 'dg-bath',
-    tag: 'Bad',
-    title: 'Entspannte Bäder im Whirlpool',
+    tag: { de: 'Bad', en: 'Bathroom' },
+    title: {
+      de: 'Entspannte Bäder im Whirlpool',
+      en: 'Relaxing soaks in the whirlpool',
+    },
   },
   {
     photo: photos.terraceLounge,
     roomId: 'og-terrace',
-    tag: 'Dachterrasse',
-    title: 'Relaxen und Grillen im eigenen Bereich',
+    tag: { de: 'Dachterrasse', en: 'Roof terrace' },
+    title: {
+      de: 'Relaxen und Grillen im eigenen Bereich',
+      en: 'Relaxing and grilling in your own space',
+    },
   },
 ];
 
@@ -114,20 +179,20 @@ export const sleepingSpaces: SpaceCard[] = [
   {
     photo: photos.bedroomAttic,
     roomId: 'dg-bedroom',
-    tag: 'Schlafzimmer 1',
-    title: 'Doppelbett unter dem Dach',
+    tag: { de: 'Schlafzimmer 1', en: 'Bedroom 1' },
+    title: { de: 'Doppelbett unter dem Dach', en: 'Double bed under the roof' },
   },
   {
     photo: photos.bedroomFirstFloor,
     roomId: 'og-bedroom',
-    tag: 'Schlafzimmer 2',
-    title: 'Doppelbett mit Schreibtisch',
+    tag: { de: 'Schlafzimmer 2', en: 'Bedroom 2' },
+    title: { de: 'Doppelbett mit Schreibtisch', en: 'Double bed with desk' },
   },
   {
     photo: photos.office,
     roomId: 'dg-office',
-    tag: 'Schlafzimmer 3',
-    title: 'Büro mit Schlafcouch',
+    tag: { de: 'Schlafzimmer 3', en: 'Bedroom 3' },
+    title: { de: 'Büro mit Schlafcouch', en: 'Office with sofa bed' },
   },
 ];
 

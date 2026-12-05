@@ -1,11 +1,15 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+import { useTranslations } from '../i18n/ui';
 import { provider } from '../data/legal';
+
+const t = useTranslations('de');
 ---
 
 <LegalLayout
-  title="Impressum"
-  description="Impressum der Ferienwohnung Welcome in Olpe."
+  title={t.meta.imprintTitle}
+  description={t.meta.imprintDescription}
+  route="imprint"
 >
   <h2 class="pt-4 font-display text-2xl font-semibold text-espresso-900">
     Angaben gemäß § 5 DDG

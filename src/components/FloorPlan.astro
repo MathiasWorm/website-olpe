@@ -7,6 +7,11 @@ import {
   type Room,
   type RoomCategory,
 } from '../data/floorplan';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 const vb = `${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`;
 
@@ -35,6 +40,19 @@ const labelPos = (room: Room) => {
   return { x: s.x + s.w / 2, y: s.y + s.h / 2 - 8 };
 };
 
+/**
+ * Passt der volle Raumname um die Beschriftungsposition herum in den Raum?
+ * Grobe Schätzung: ca. 11,5 px je Zeichen bei font-size 25 / font-weight 600.
+ * Sonst wird der Kurzname gezeigt (relevant für längere englische Namen).
+ */
+const fitsLabel = (room: Room) => {
+  if (!isRect(room.shape)) return true;
+  const { x } = labelPos(room);
+  const { x: left, w } = room.shape;
+  const available = 2 * Math.min(x - left, left + w - x);
+  return room.name[lang].length * 11.5 <= available;
+};
+
 /** Trittstufen eines zweiläufigen Treppenhauses */
 const treads = (stairs: Rect & { split: number }) => {
   const lines: { x1: number; x2: number; y: number }[] = [];
@@ -46,9 +64,9 @@ const treads = (stairs: Rect & { split: number }) => {
 };
 
 const views = [
-  { value: 'all', label: 'Beide Etagen' },
-  { value: 'og', label: '1. OG' },
-  { value: 'dg', label: 'Dachgeschoss' },
+  { value: 'all', label: t.floorPlan.bothFloors },
+  { value: 'og', label: t.floorPlan.firstFloorShort },
+  { value: 'dg', label: floors.find((f) => f.id === 'dg')?.name[lang] ?? '' },
 ];
 ---
 
@@ -56,16 +74,12 @@ const views = [
   <div class="mx-auto max-w-6xl px-6">
     <div class="max-w-2xl">
       <p class="text-sm font-semibold tracking-widest text-terra-700 uppercase">
-        Grundriss
+        {t.floorPlan.eyebrow}
       </p>
       <h2 class="mt-2 font-display text-4xl font-semibold text-espresso-900 sm:text-5xl">
-        Zwei Etagen, ein Zuhause
+        {t.floorPlan.title}
       </h2>
-      <p class="mt-4 text-lg text-stone-600">
-        Im 1. OG liegen Wohnzimmer, Küche mit Zugang zur Dachterrasse,
-        Schlafzimmer und Duschbad. Über die Treppe geht es ins Dachgeschoss mit
-        zweitem Schlafzimmer, Büro mit Schlafsofa und großem Bad mit Whirlpool.
-      </p>
+      <p class="mt-4 text-lg text-stone-600">{t.floorPlan.lead}</p>
     </div>
 
     <div
@@ -74,7 +88,7 @@ const views = [
     >
       <div>
         <fieldset class="flex justify-center">
-          <legend class="sr-only">Ansicht des Grundrisses</legend>
+          <legend class="sr-only">{t.floorPlan.viewLegend}</legend>
           <div class="inline-flex rounded-full bg-espresso-900/[0.06] p-1 ring-1 ring-espresso-900/5">
             {views.map((view, i) => (
               <label class="cursor-pointer">
@@ -101,7 +115,7 @@ const views = [
                 data-floor={floor.id}
                 viewBox={vb}
                 role="img"
-                aria-label={`Grundriss ${floor.name}`}
+                aria-label={t.floorPlan.planOf(floor.name[lang])}
               >
                 <defs>
                   <pattern
@@ -227,9 +241,11 @@ const views = [
                         class="fill-espresso-900"
                       >
                         <tspan font-size="25" font-weight="600">
-                          {isSmall || (isRect(room.shape) && room.shape.w < 150)
-                            ? (room.shortName ?? room.name)
-                            : room.name}
+                          {isSmall ||
+                          (isRect(room.shape) && room.shape.w < 150) ||
+                          !fitsLabel(room)
+                            ? (room.shortName ?? room.name)[lang]
+                            : room.name[lang]}
                         </tspan>
                         {!isSmall && (
                           <tspan
@@ -238,7 +254,7 @@ const views = [
                             dy="28"
                             font-size="21"
                           >
-                            {formatArea(room.area)}
+                            {formatArea(room.area, lang)}
                           </tspan>
                         )}
                       </text>
@@ -256,7 +272,7 @@ const views = [
           <div>
             <h3 class="flex items-baseline justify-between border-b border-espresso-900/10 pb-2">
               <span class="font-display text-xl font-semibold text-espresso-900">
-                {floor.name}
+                {floor.name[lang]}
               </span>
             </h3>
             <ul class="mt-2">
@@ -276,15 +292,15 @@ const views = [
                       aria-hidden="true"
                     />
                     <span class="flex-1 text-espresso-900">
-                      {room.name}
+                      {room.name[lang]}
                       {room.note && (
                         <span class="block text-xs text-stone-500">
-                          {room.note}
+                          {room.note[lang]}
                         </span>
                       )}
                     </span>
                     <span class="text-sm text-stone-600 tabular-nums">
-                      {formatArea(room.area)}
+                      {formatArea(room.area, lang)}
                     </span>
                   </button>
                 </li>
@@ -297,7 +313,7 @@ const views = [
             class="size-3 flex-none rounded-sm bg-[repeating-linear-gradient(45deg,var(--color-cream-200)_0_3px,var(--color-stone-400)_3px_4px)] ring-1 ring-espresso-900/10"
             aria-hidden="true"
           ></span>
-          Dachschräge · Flächen laut Bauplan
+          {t.floorPlan.legendNote}
         </p>
       </div>
     </div>

@@ -1,5 +1,10 @@
 ---
 import { apartment } from '../data/apartment';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 // Symbole im Stil von SF Symbols (24er Raster, Linien)
 const icons: Record<string, string> = {
@@ -23,17 +28,17 @@ const icons: Record<string, string> = {
   <div class="mx-auto max-w-6xl px-6">
     <div class="max-w-2xl">
       <p class="text-sm font-semibold tracking-widest text-terra-700 uppercase">
-        Ausstattung
+        {t.amenities.eyebrow}
       </p>
       <h2 class="mt-2 font-display text-4xl font-semibold text-espresso-900 sm:text-5xl">
-        Alles da für entspannte Tage
+        {t.amenities.title}
       </h2>
     </div>
 
     <div class="mt-12 grid gap-10 lg:grid-cols-5 lg:gap-12">
       <div class="lg:col-span-3 lg:py-8">
         <h3 class="font-display text-2xl font-semibold text-espresso-900">
-          Highlights
+          {t.amenities.highlights}
         </h3>
         <ul class="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2">
           {apartment.highlights.map((item) => (
@@ -53,8 +58,10 @@ const icons: Record<string, string> = {
                 </svg>
               </span>
               <div>
-                <h4 class="font-semibold text-espresso-900">{item.title}</h4>
-                <p class="text-sm text-stone-600">{item.text}</p>
+                <h4 class="font-semibold text-espresso-900">
+                  {item.title[lang]}
+                </h4>
+                <p class="text-sm text-stone-600">{item.text[lang]}</p>
               </div>
             </li>
           ))}
@@ -63,11 +70,9 @@ const icons: Record<string, string> = {
 
       <div class="rounded-3xl bg-terra-200/50 p-6 sm:p-8 lg:col-span-2">
         <h3 class="font-display text-2xl font-semibold text-espresso-900">
-          Kinderfreundlich
+          {t.amenities.kids}
         </h3>
-        <p class="mt-1 text-stone-600">
-          Damit sich auch die Kleinsten wie zu Hause fühlen.
-        </p>
+        <p class="mt-1 text-stone-600">{t.amenities.kidsLead}</p>
         <ul class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-1">
           {apartment.kids.map((item) => (
             <li class="flex items-start gap-4">
@@ -86,8 +91,10 @@ const icons: Record<string, string> = {
                 </svg>
               </span>
               <div>
-                <h4 class="font-semibold text-espresso-900">{item.title}</h4>
-                <p class="text-sm text-stone-600">{item.text}</p>
+                <h4 class="font-semibold text-espresso-900">
+                  {item.title[lang]}
+                </h4>
+                <p class="text-sm text-stone-600">{item.text[lang]}</p>
               </div>
             </li>
           ))}

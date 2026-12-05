@@ -1,10 +1,27 @@
 ---
 import { apartment, rating } from '../data/apartment';
 import { holiduUrl } from '../lib/holidu';
+import { getLang, intlLocale } from '../i18n';
+import { useTranslations } from '../i18n/ui';
 
-const ratingScore = rating.score.toLocaleString('de-DE', {
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const ratingScore = rating.score.toLocaleString(intlLocale[lang], {
   minimumFractionDigits: 1,
 });
+
+/** Texte für das Client-Skript (Kalender, Fehlermeldungen) */
+const clientText = {
+  lang,
+  locale: intlLocale[lang],
+  pickDate: t.booking.pickDate,
+  submit: t.booking.submit,
+  nightOne: t.booking.submitNights.one,
+  nightOther: t.booking.submitNights.other,
+  missingCheckin: t.booking.missingCheckin,
+  missingCheckout: t.booking.missingCheckout,
+};
 
 const guestOptions = Array.from(
   { length: apartment.maxGuests },
@@ -20,9 +37,9 @@ const guestOptions = Array.from(
   <div class="flex items-center gap-2 rounded-full bg-white/30 p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_20px_50px_-12px_rgb(0_0_0/0.3)] ring-1 ring-white/50 backdrop-blur-xl backdrop-saturate-[1.8] transition-colors duration-500 group-data-dark:bg-espresso-900/40 group-data-dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_20px_50px_-12px_rgb(0_0_0/0.5)] group-data-dark:ring-white/15 sm:gap-4 sm:p-2.5">
     <div class="hidden flex-1 pl-4 sm:block">
       <p class="font-semibold text-espresso-900 transition-colors group-data-dark:text-white">
-        ab {apartment.priceFrom} €{' '}
+        {t.booking.priceFrom(apartment.priceFrom)}{' '}
         <span class="font-normal text-espresso-700 group-data-dark:text-white/70">
-          / Nacht
+          {t.booking.perNight}
         </span>
       </p>
       <p class="text-xs text-espresso-700 transition-colors group-data-dark:text-white/70">
@@ -32,7 +49,7 @@ const guestOptions = Array.from(
         >
           ★
         </span>
-        {ratingScore} · {rating.label} auf {rating.source}
+        {ratingScore} · {rating.label[lang]} {t.booking.ratingOn(rating.source)}
       </p>
     </div>
     <button
@@ -40,23 +57,24 @@ const guestOptions = Array.from(
       data-open-booking
       class="flex-1 rounded-full bg-terra-700 px-5 py-3.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition hover:bg-terra-800 sm:flex-none sm:px-6"
     >
-      Verfügbarkeit prüfen
+      {t.booking.checkAvailability}
     </button>
     <a
-      href={holiduUrl()}
+      href={holiduUrl({ lang })}
       target="_blank"
       rel="noopener"
       data-book-now
       class="flex-1 rounded-full bg-espresso-900 px-5 py-3.5 text-center text-sm font-semibold whitespace-nowrap text-white shadow-sm transition hover:bg-espresso-700 group-data-dark:bg-white group-data-dark:text-espresso-900 group-data-dark:hover:bg-cream-100 sm:flex-none sm:px-6"
     >
-      Jetzt buchen
+      {t.booking.bookNow}
     </a>
   </div>
 </div>
 
-<!-- Buchungsdialog im Glas-Design mit eigenem Kalender (deutsches Datumsformat). -->
+<!-- Buchungsdialog im Glas-Design mit eigenem Kalender (Datumsformat je Sprache). -->
 <dialog
   data-booking-dialog
+  data-i18n={JSON.stringify(clientText)}
   aria-labelledby="booking-title"
   class="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(27rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[2rem] bg-white/65 p-0 text-espresso-900 shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_30px_80px_-20px_rgb(0_0_0/0.45)] ring-1 ring-white/60 backdrop-blur-2xl backdrop-saturate-[1.8] backdrop:bg-espresso-900/30 backdrop:backdrop-blur-[2px]"
 >
@@ -68,19 +86,16 @@ const guestOptions = Array.from(
     <div class="flex items-start justify-between gap-4">
       <div>
         <h2 id="booking-title" class="font-display text-2xl font-semibold">
-          Verfügbarkeit prüfen
+          {t.booking.checkAvailability}
         </h2>
-        <p class="mt-1 text-sm text-espresso-700">
-          Wählen Sie Ihren Zeitraum – Preis und Verfügbarkeit sehen Sie direkt
-          bei Holidu.
-        </p>
+        <p class="mt-1 text-sm text-espresso-700">{t.booking.dialogLead}</p>
       </div>
       <button
         type="submit"
         value="cancel"
         formnovalidate
         class="grid size-9 shrink-0 place-items-center rounded-full bg-white/50 text-xl text-espresso-700 ring-1 ring-white/70 transition hover:bg-white/80"
-        aria-label="Schließen"
+        aria-label={t.booking.close}
       >
         ×
       </button>
@@ -89,8 +104,8 @@ const guestOptions = Array.from(
     <!-- Anreise / Abreise: zeigen die Auswahl, steuern, welches Datum als Nächstes gewählt wird -->
     <div class="grid grid-cols-2 gap-1 rounded-2xl bg-white/40 p-1 ring-1 ring-white/70">
       {[
-        { field: 'checkin', label: 'Anreise' },
-        { field: 'checkout', label: 'Abreise' },
+        { field: 'checkin', label: t.booking.checkin },
+        { field: 'checkout', label: t.booking.checkout },
       ].map(({ field, label }) => (
         <button
           type="button"
@@ -104,7 +119,7 @@ const guestOptions = Array.from(
             data-display={field}
             class="block text-sm font-semibold whitespace-nowrap sm:text-base"
           >
-            Datum wählen
+            {t.booking.pickDate}
           </span>
         </button>
       ))}
@@ -118,7 +133,7 @@ const guestOptions = Array.from(
           type="button"
           data-prev-month
           class="grid size-9 place-items-center rounded-full text-lg transition hover:bg-white/80 disabled:opacity-30 disabled:hover:bg-transparent"
-          aria-label="Vorheriger Monat"
+          aria-label={t.booking.prevMonth}
         >
           ‹
         </button>
@@ -127,7 +142,7 @@ const guestOptions = Array.from(
           type="button"
           data-next-month
           class="grid size-9 place-items-center rounded-full text-lg transition hover:bg-white/80 disabled:opacity-30 disabled:hover:bg-transparent"
-          aria-label="Nächster Monat"
+          aria-label={t.booking.nextMonth}
         >
           ›
         </button>
@@ -136,7 +151,7 @@ const guestOptions = Array.from(
         class="mt-2 grid grid-cols-7 text-center text-xs font-medium text-espresso-700"
         aria-hidden="true"
       >
-        {['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((day) => (
+        {t.booking.weekdays.map((day) => (
           <span class="py-1">{day}</span>
         ))}
       </div>
@@ -144,14 +159,14 @@ const guestOptions = Array.from(
     </div>
 
     <label class="flex items-center justify-between gap-3 text-sm font-medium">
-      Gäste
+      {t.booking.guests}
       <select
         name="adults"
         class="rounded-full bg-white/60 px-4 py-2 text-base ring-1 ring-white/70"
       >
         {guestOptions.map((n) => (
           <option value={n} selected={n === 2}>
-            {n} {n === 1 ? 'Gast' : 'Gäste'}
+            {t.booking.guestCount(n)}
           </option>
         ))}
       </select>
@@ -164,19 +179,15 @@ const guestOptions = Array.from(
       value="search"
       class="rounded-full bg-terra-700 px-6 py-3.5 font-semibold text-white shadow-sm transition hover:bg-terra-800"
     >
-      <span data-submit-label>
-        Preise &amp; Verfügbarkeit auf Holidu ansehen
-      </span>
+      <span data-submit-label>{t.booking.submit}</span>
     </button>
-    <p class="text-center text-xs text-espresso-700">
-      Die Buchung wird sicher über Holidu abgewickelt und öffnet sich in einem
-      neuen Tab.
-    </p>
+    <p class="text-center text-xs text-espresso-700">{t.booking.secureNote}</p>
   </form>
 </dialog>
 
 <script>
   import { holiduUrl } from '../lib/holidu';
+  import type { Lang } from '../i18n';
 
   type Field = 'checkin' | 'checkout';
 
@@ -196,18 +207,31 @@ const guestOptions = Array.from(
   const fieldButtons =
     form?.querySelectorAll<HTMLButtonElement>('[data-field]');
 
+  interface ClientText {
+    lang: Lang;
+    locale: string;
+    pickDate: string;
+    submit: string;
+    nightOne: string;
+    nightOther: string;
+    missingCheckin: string;
+    missingCheckout: string;
+  }
+  const text: ClientText = JSON.parse(dialog?.dataset.i18n ?? '{}');
+
   const MAX_MONTHS_AHEAD = 18;
   const isoDate = (d: Date) => d.toLocaleDateString('sv-SE'); // YYYY-MM-DD, lokale Zeit
   const parse = (iso: string) => new Date(`${iso}T12:00:00`);
   const formatShort = (iso: string) =>
-    parse(iso).toLocaleDateString('de-DE', {
+    parse(iso).toLocaleDateString(text.locale, {
       weekday: 'short',
-      day: '2-digit',
-      month: '2-digit',
+      // Englisch: Monat ausschreiben, damit 08/12 nicht als 12. August gelesen wird.
+      day: text.lang === 'en' ? 'numeric' : '2-digit',
+      month: text.lang === 'en' ? 'short' : '2-digit',
       year: 'numeric',
     });
   const formatLong = (d: Date) =>
-    d.toLocaleDateString('de-DE', {
+    d.toLocaleDateString(text.locale, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -231,7 +255,7 @@ const guestOptions = Array.from(
 
   function renderDays() {
     if (!daysGrid || !monthLabel) return;
-    monthLabel.textContent = viewMonth.toLocaleDateString('de-DE', {
+    monthLabel.textContent = viewMonth.toLocaleDateString(text.locale, {
       month: 'long',
       year: 'numeric',
     });
@@ -291,7 +315,7 @@ const guestOptions = Array.from(
     if (checkout) checkout.value = end ?? '';
     form?.querySelectorAll<HTMLElement>('[data-display]').forEach((el) => {
       const value = el.dataset.display === 'checkin' ? start : end;
-      el.textContent = value ? formatShort(value) : 'Datum wählen';
+      el.textContent = value ? formatShort(value) : text.pickDate;
     });
     fieldButtons?.forEach((button) =>
       button.toggleAttribute('data-active', button.dataset.field === picking),
@@ -299,8 +323,8 @@ const guestOptions = Array.from(
     if (submitLabel) {
       const nights = start && end ? nightsBetween(start, end) : 0;
       submitLabel.textContent = nights
-        ? `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'} auf Holidu ansehen`
-        : 'Preise & Verfügbarkeit auf Holidu ansehen';
+        ? `${nights} ${nights === 1 ? text.nightOne : text.nightOther}`
+        : text.submit;
     }
     renderDays();
   }
@@ -367,8 +391,8 @@ const guestOptions = Array.from(
     if (!checkin?.value || !checkout?.value) {
       if (error) {
         error.textContent = checkin?.value
-          ? 'Bitte wählen Sie Ihre Abreise.'
-          : 'Bitte wählen Sie Ihre Anreise.';
+          ? text.missingCheckout
+          : text.missingCheckin;
         error.classList.remove('hidden');
       }
       return;
@@ -377,6 +401,7 @@ const guestOptions = Array.from(
       checkin: checkin.value,
       checkout: checkout.value,
       adults: Number(adults?.value ?? 2),
+      lang: text.lang,
     });
     window.open(target, '_blank', 'noopener');
     dialog?.close();

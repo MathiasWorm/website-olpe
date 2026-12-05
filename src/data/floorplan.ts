@@ -1,3 +1,5 @@
+import { intlLocale, type Lang, type Localized } from '../i18n';
+
 /**
  * Grundriss der Ferienwohnung, nachgezeichnet aus den Bauplänen (1. OG und
  * Dachgeschoss). Koordinaten sind Pixel der Originalpläne (1254 × 1254 px);
@@ -17,9 +19,9 @@ export interface Rect {
 
 export interface Room {
   id: string;
-  name: string;
+  name: Localized;
   /** Kurzer Name für kleine Räume im Plan */
-  shortName?: string;
+  shortName?: Localized;
   /** Fläche in m² laut Bauplan */
   area: number;
   category: RoomCategory;
@@ -27,12 +29,12 @@ export interface Room {
   shape: Rect | { points: string };
   /** Position der Beschriftung (Standard: Mitte des Rechtecks) */
   label?: { x: number; y: number };
-  note?: string;
+  note?: Localized;
 }
 
 export interface Floor {
   id: 'og' | 'dg';
-  name: string;
+  name: Localized;
   /** Höhe über Erdgeschoss laut Bauplan */
   level: string;
   /** Außenkontur inkl. Wände (SVG-Pfad) */
@@ -55,22 +57,22 @@ const core = 'M269 460H913V1157H269Z';
 export const floors: Floor[] = [
   {
     id: 'og',
-    name: '1. Obergeschoss',
+    name: { de: '1. Obergeschoss', en: 'First floor' },
     level: '+2,80 m',
     outline: `${core} M279 460V47H484V152H818V460Z`,
     rooms: [
       {
         id: 'og-terrace',
-        name: 'Dachterrasse',
+        name: { de: 'Dachterrasse', en: 'Roof terrace' },
         area: 16.37,
         category: 'outdoor',
         shape: { points: '305,70 459,70 459,176 793,176 793,460 305,460' },
         label: { x: 549, y: 318 },
-        note: 'Lounge & Gasgrill',
+        note: { de: 'Lounge & Gasgrill', en: 'Lounge & gas grill' },
       },
       {
         id: 'og-kitchen',
-        name: 'Küche & Essen',
+        name: { de: 'Küche & Essen', en: 'Kitchen & dining' },
         area: 14.87,
         category: 'living',
         shape: { x: 460, y: 494, w: 284, h: 252 },
@@ -78,8 +80,8 @@ export const floors: Floor[] = [
       },
       {
         id: 'og-bath',
-        name: 'Duschbad',
-        shortName: 'Bad',
+        name: { de: 'Duschbad', en: 'Shower room' },
+        shortName: { de: 'Bad', en: 'Bath' },
         area: 6.57,
         category: 'bath',
         shape: { x: 757, y: 494, w: 122, h: 252 },
@@ -87,15 +89,15 @@ export const floors: Floor[] = [
       },
       {
         id: 'og-storage',
-        name: 'Abstellraum',
-        shortName: 'Abst.',
+        name: { de: 'Abstellraum', en: 'Storage room' },
+        shortName: { de: 'Abst.', en: 'Stor.' },
         area: 2.08,
         category: 'storage',
         shape: { x: 305, y: 494, w: 143, h: 67 },
       },
       {
         id: 'og-hall',
-        name: 'Flur',
+        name: { de: 'Flur', en: 'Hallway' },
         area: 10.97,
         category: 'circulation',
         shape: { x: 305, y: 759, w: 574, h: 86 },
@@ -103,7 +105,7 @@ export const floors: Floor[] = [
       },
       {
         id: 'og-living',
-        name: 'Wohnzimmer',
+        name: { de: 'Wohnzimmer', en: 'Living room' },
         area: 14.98,
         category: 'living',
         shape: { x: 305, y: 858, w: 240, h: 266 },
@@ -111,7 +113,7 @@ export const floors: Floor[] = [
       },
       {
         id: 'og-bedroom',
-        name: 'Schlafzimmer',
+        name: { de: 'Schlafzimmer', en: 'Bedroom' },
         area: 15.54,
         category: 'sleeping',
         shape: { x: 594, y: 858, w: 285, h: 266 },
@@ -141,22 +143,22 @@ export const floors: Floor[] = [
   },
   {
     id: 'dg',
-    name: 'Dachgeschoss',
+    name: { de: 'Dachgeschoss', en: 'Top floor' },
     level: '+5,60 m',
     outline: core,
     rooms: [
       {
         id: 'dg-bedroom',
-        name: 'Schlafzimmer',
+        name: { de: 'Schlafzimmer', en: 'Bedroom' },
         area: 17.49,
         category: 'sleeping',
         shape: { x: 462, y: 489, w: 350, h: 258 },
         label: { x: 637, y: 545 },
-        note: 'bis 4,15 m Raumhöhe',
+        note: { de: 'bis 4,15 m Raumhöhe', en: 'ceiling height up to 4.15 m' },
       },
       {
         id: 'dg-hall',
-        name: 'Flur',
+        name: { de: 'Flur', en: 'Hallway' },
         area: 4.75,
         category: 'circulation',
         shape: { x: 305, y: 761, w: 275, h: 89 },
@@ -164,8 +166,8 @@ export const floors: Floor[] = [
       },
       {
         id: 'dg-office',
-        name: 'Büro mit Schlafsofa',
-        shortName: 'Büro',
+        name: { de: 'Büro mit Schlafsofa', en: 'Office with sofa bed' },
+        shortName: { de: 'Büro', en: 'Office' },
         area: 10.35,
         category: 'sleeping',
         shape: { x: 305, y: 862, w: 275, h: 262 },
@@ -173,8 +175,8 @@ export const floors: Floor[] = [
       },
       {
         id: 'dg-bath',
-        name: 'Bad mit Whirlpool',
-        shortName: 'Bad',
+        name: { de: 'Bad mit Whirlpool', en: 'Bathroom with whirlpool' },
+        shortName: { de: 'Bad', en: 'Bath' },
         area: 13.96,
         category: 'bath',
         shape: { x: 593, y: 761, w: 217, h: 363 },
@@ -202,5 +204,5 @@ export const floors: Floor[] = [
   },
 ];
 
-export const formatArea = (area: number) =>
-  `${area.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} m²`;
+export const formatArea = (area: number, lang: Lang) =>
+  `${area.toLocaleString(intlLocale[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 })} m²`;

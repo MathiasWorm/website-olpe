@@ -8,4 +8,4 @@ export const provider = {
 } as const;
 
 /** Stand der Datenschutzerklärung */
-export const privacyUpdated = 'Dezember 2026';
+export const privacyUpdated = { de: 'Dezember 2026', en: 'December 2026' };

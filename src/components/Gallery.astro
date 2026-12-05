@@ -3,6 +3,11 @@ import { getImage } from 'astro:assets';
 import SpaceCard from './SpaceCard.astro';
 import { galleryPhotos, sharedSpaces, sleepingSpaces } from '../data/photos';
 import { getPhoto } from '../lib/photos';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 // Große Versionen für die Lightbox; ohne Foto bleibt der Eintrag leer.
 const lightbox = await Promise.all(
@@ -11,7 +16,11 @@ const lightbox = await Promise.all(
     const large = src
       ? await getImage({ src, width: 1920, format: 'webp' })
       : undefined;
-    return { src: large?.src ?? '', alt: photo.alt, caption: photo.caption };
+    return {
+      src: large?.src ?? '',
+      alt: photo.alt[lang],
+      caption: photo.caption[lang],
+    };
   }),
 );
 const indexOf = (file: string) =>
@@ -20,11 +29,11 @@ const hrefOf = (file: string) => lightbox[indexOf(file)]?.src || '#galerie';
 
 const groups = [
   {
-    title: 'Gemeinsam erleben',
+    title: t.gallery.shared,
     spaces: sharedSpaces,
   },
   {
-    title: 'Schlafen – Platz für bis zu sechs',
+    title: t.gallery.sleeping,
     spaces: sleepingSpaces,
   },
 ];
@@ -34,14 +43,12 @@ const groups = [
   <div class="mx-auto max-w-6xl px-6">
     <div class="max-w-2xl">
       <p class="text-sm font-semibold tracking-widest text-terra-700 uppercase">
-        Galerie
+        {t.gallery.eyebrow}
       </p>
       <h2 class="mt-2 font-display text-4xl font-semibold text-espresso-900 sm:text-5xl">
-        Was Sie erwartet
+        {t.gallery.title}
       </h2>
-      <p class="mt-4 text-lg text-stone-600">
-        Hell, modern und mit viel Platz – auf zwei Etagen.
-      </p>
+      <p class="mt-4 text-lg text-stone-600">{t.gallery.lead}</p>
     </div>
 
     {groups.map((group, g) => (
@@ -69,7 +76,7 @@ const groups = [
         data-lightbox-open
         class="inline-flex items-center gap-2 rounded-full bg-espresso-900/[0.06] px-6 py-3 font-semibold text-espresso-900 ring-1 ring-espresso-900/10 transition hover:bg-espresso-900/10"
       >
-        Alle {galleryPhotos.length} Fotos ansehen
+        {t.gallery.showAll(galleryPhotos.length)}
         <span aria-hidden="true">→</span>
       </button>
     </div>
@@ -79,7 +86,7 @@ const groups = [
     data-lightbox
     data-items={JSON.stringify(lightbox)}
     class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/80"
-    aria-label="Bildergalerie"
+    aria-label={t.gallery.dialogLabel}
   >
     <figure class="flex max-h-[92vh] max-w-[94vw] flex-col items-center gap-3">
       <img
@@ -96,7 +103,7 @@ const groups = [
       type="button"
       data-lightbox-close
       class="fixed top-4 right-4 grid size-11 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-white/30"
-      aria-label="Schließen"
+      aria-label={t.booking.close}
     >
       ×
     </button>
@@ -104,7 +111,7 @@ const groups = [
       type="button"
       data-lightbox-prev
       class="fixed top-1/2 left-4 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-white/30"
-      aria-label="Vorheriges Bild"
+      aria-label={t.gallery.prev}
     >
       ‹
     </button>
@@ -112,7 +119,7 @@ const groups = [
       type="button"
       data-lightbox-next
       class="fixed top-1/2 right-4 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-white/30"
-      aria-label="Nächstes Bild"
+      aria-label={t.gallery.next}
     >
       ›
     </button>
