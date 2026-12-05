@@ -88,11 +88,22 @@ export const apartment = {
       text: 'Für Regentage und gemeinsame Stunden.',
     },
   ],
-  houseRules: [
-    { label: 'Anreise', value: '15:00 – 20:00 Uhr' },
-    { label: 'Abreise', value: 'bis 11:00 Uhr' },
-    { label: 'Haustiere', value: 'nicht erlaubt' },
-    { label: 'Rauchen', value: 'nicht erlaubt' },
+  /** Häufige Fragen (letzte Sektion der Startseite) */
+  faq: [
+    {
+      question: 'Wann kann ich an- und abreisen?',
+      answer:
+        'Die Anreise ist zwischen 15:00 und 20:00\u00a0Uhr möglich, die Abreise bis 11:00\u00a0Uhr.',
+    },
+    {
+      question: 'Darf ich mein Haustier mitbringen?',
+      answer: 'Leider nein. Haustiere sind in der Wohnung nicht erlaubt.',
+    },
+    {
+      question: 'Darf geraucht werden?',
+      answer:
+        'In der Wohnung ist das Rauchen nicht gestattet. Auf der Dachterrasse dürfen Sie gerne rauchen.',
+    },
   ],
   priceFrom: 160,
   maxGuests: 6,
