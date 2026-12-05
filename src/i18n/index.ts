@@ -23,13 +23,14 @@ export const ogLocale: Localized = { de: 'de_DE', en: 'en_GB' };
 export const languageName: Localized = { de: 'Deutsch', en: 'English' };
 
 /**
- * Seiten mit ihren Pfaden je Sprache. Nur Seiten, die hier stehen, bekommen
+ * Seiten mit ihren Pfaden je Sprache. Pfade enden auf "/", weil GitHub Pages
+ * /seite per 301 auf /seite/ umleitet (Canonical und hreflang ohne Umweg). Nur Seiten, die hier stehen, bekommen
  * hreflang-Verweise und einen Sprachumschalter.
  */
 export const routes = {
   home: { de: '/', en: '/en/' },
-  imprint: { de: '/impressum', en: '/en/imprint' },
-  privacy: { de: '/datenschutz', en: '/en/privacy' },
+  imprint: { de: '/impressum/', en: '/en/imprint/' },
+  privacy: { de: '/datenschutz/', en: '/en/privacy/' },
 } satisfies Record<string, Localized>;
 export type RouteKey = keyof typeof routes;
 
