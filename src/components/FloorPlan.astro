@@ -1,0 +1,423 @@
+---
+import {
+  floors,
+  viewBox,
+  formatArea,
+  type Rect,
+  type Room,
+  type RoomCategory,
+} from '../data/floorplan';
+
+const vb = `${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`;
+
+const fills: Record<RoomCategory, string> = {
+  living: 'fill-oak-200',
+  sleeping: 'fill-terra-200',
+  bath: 'fill-olive-100',
+  circulation: 'fill-cream-100',
+  outdoor: 'fill-olive-200',
+  storage: 'fill-cream-200',
+};
+const swatches: Record<RoomCategory, string> = {
+  living: 'bg-oak-200',
+  sleeping: 'bg-terra-200',
+  bath: 'bg-olive-100',
+  circulation: 'bg-cream-100',
+  outdoor: 'bg-olive-200',
+  storage: 'bg-cream-200',
+};
+
+const isRect = (shape: Room['shape']): shape is Rect => 'w' in shape;
+
+const labelPos = (room: Room) => {
+  if (room.label) return room.label;
+  const s = room.shape as Rect;
+  return { x: s.x + s.w / 2, y: s.y + s.h / 2 - 8 };
+};
+
+/** Trittstufen eines zweiläufigen Treppenhauses */
+const treads = (stairs: Rect & { split: number }) => {
+  const lines: { x1: number; x2: number; y: number }[] = [];
+  for (let y = stairs.y + 14; y < stairs.y + stairs.h - 40; y += 16) {
+    lines.push({ x1: stairs.x + 4, x2: stairs.split - 4, y });
+    lines.push({ x1: stairs.split + 10, x2: stairs.x + stairs.w - 4, y });
+  }
+  return lines;
+};
+
+const views = [
+  { value: 'all', label: 'Beide Etagen' },
+  { value: 'og', label: '1. OG' },
+  { value: 'dg', label: 'Dachgeschoss' },
+];
+---
+
+<section id="grundriss" class="bg-cream-100 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold tracking-widest text-terra-700 uppercase">
+        Grundriss
+      </p>
+      <h2 class="mt-2 font-display text-4xl font-semibold text-espresso-900 sm:text-5xl">
+        Zwei Etagen, ein Zuhause
+      </h2>
+      <p class="mt-4 text-lg text-stone-600">
+        Im 1. OG liegen Wohnzimmer, Küche mit Zugang zur Dachterrasse,
+        Schlafzimmer und Duschbad. Über die Treppe geht es ins Dachgeschoss mit
+        zweitem Schlafzimmer, Büro mit Schlafsofa und großem Bad mit Whirlpool.
+      </p>
+    </div>
+
+    <div
+      class="fp mt-12 grid items-center gap-10 lg:grid-cols-[1fr_22rem] lg:gap-16"
+      data-floorplan
+    >
+      <div>
+        <fieldset class="flex justify-center">
+          <legend class="sr-only">Ansicht des Grundrisses</legend>
+          <div class="inline-flex rounded-full bg-espresso-900/[0.06] p-1 ring-1 ring-espresso-900/5">
+            {views.map((view, i) => (
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="fp-view"
+                  value={view.value}
+                  checked={i === 0}
+                  class="peer sr-only"
+                />
+                <span class="block rounded-full px-4 py-2 text-sm font-medium text-espresso-700 transition peer-checked:bg-white peer-checked:text-espresso-900 peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-terra-500 sm:px-5">
+                  {view.label}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="fp-stage relative mx-auto mt-6 aspect-[10/17] w-full max-w-2xl [--fp-stack:0.56] [--fp-w:96%] sm:aspect-[4/5] sm:[--fp-stack:0.74] sm:[--fp-w:72%]">
+          <div class="fp-scene absolute inset-0">
+            {floors.map((floor) => (
+              <svg
+                class="fp-layer"
+                data-floor={floor.id}
+                viewBox={vb}
+                role="img"
+                aria-label={`Grundriss ${floor.name}`}
+              >
+                <defs>
+                  <pattern
+                    id={`fp-hatch-${floor.id}`}
+                    width="12"
+                    height="12"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(45)"
+                  >
+                    <rect width="12" height="12" class="fill-cream-200" />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="12"
+                      stroke-width="3"
+                      class="stroke-espresso-700/25"
+                    />
+                  </pattern>
+                </defs>
+
+                <path d={floor.outline} class="fill-espresso-800" />
+
+                {floor.rooms.map((room) =>
+                  isRect(room.shape) ? (
+                    <rect
+                      data-room={room.id}
+                      x={room.shape.x}
+                      y={room.shape.y}
+                      width={room.shape.w}
+                      height={room.shape.h}
+                      rx="3"
+                      class:list={[
+                        'transition-colors data-active:fill-terra-300',
+                        fills[room.category],
+                      ]}
+                    />
+                  ) : (
+                    <polygon
+                      data-room={room.id}
+                      points={room.shape.points}
+                      class:list={[
+                        'transition-colors data-active:fill-terra-300',
+                        fills[room.category],
+                      ]}
+                    />
+                  ),
+                )}
+
+                {floor.slopes.map((s) => (
+                  <rect
+                    x={s.x}
+                    y={s.y}
+                    width={s.w}
+                    height={s.h}
+                    rx="3"
+                    fill={`url(#fp-hatch-${floor.id})`}
+                  />
+                ))}
+
+                {floor.doors.map((d) => (
+                  <rect
+                    x={d.x}
+                    y={d.y}
+                    width={d.w}
+                    height={d.h}
+                    class="fill-cream-100"
+                  />
+                ))}
+
+                <g class="fp-stairs">
+                  <rect
+                    x={floor.stairs.x}
+                    y={floor.stairs.y}
+                    width={floor.stairs.w}
+                    height={floor.stairs.h}
+                    rx="3"
+                    class="fill-cream-50"
+                  />
+                  <rect
+                    x={floor.stairs.split}
+                    y={floor.stairs.y + 10}
+                    width="6"
+                    height={floor.stairs.h - 60}
+                    class="fill-espresso-700/50"
+                  />
+                  {treads(floor.stairs).map((t) => (
+                    <line
+                      x1={t.x1}
+                      x2={t.x2}
+                      y1={t.y}
+                      y2={t.y}
+                      stroke-width="2"
+                      class="stroke-espresso-700/30"
+                    />
+                  ))}
+                </g>
+
+                <g class="pointer-events-none">
+                  {floor.furniture.map((f) => (
+                    <rect
+                      x={f.x}
+                      y={f.y}
+                      width={f.w}
+                      height={f.h}
+                      rx={f.r ?? 3}
+                      fill="none"
+                      stroke-width="3"
+                      class="stroke-espresso-700/30"
+                    />
+                  ))}
+                </g>
+
+                <g class="fp-labels pointer-events-none font-sans">
+                  {floor.rooms.map((room) => {
+                    const pos = labelPos(room);
+                    const isSmall = isRect(room.shape) && room.shape.h < 100;
+                    return (
+                      <text
+                        x={pos.x}
+                        y={pos.y}
+                        text-anchor="middle"
+                        class="fill-espresso-900"
+                      >
+                        <tspan font-size="25" font-weight="600">
+                          {isSmall || (isRect(room.shape) && room.shape.w < 150)
+                            ? (room.shortName ?? room.name)
+                            : room.name}
+                        </tspan>
+                        {!isSmall && (
+                          <tspan
+                            class="fp-area fill-espresso-700"
+                            x={pos.x}
+                            dy="28"
+                            font-size="21"
+                          >
+                            {formatArea(room.area)}
+                          </tspan>
+                        )}
+                      </text>
+                    );
+                  })}
+                </g>
+              </svg>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-8">
+        {floors.map((floor) => (
+          <div>
+            <h3 class="flex items-baseline justify-between border-b border-espresso-900/10 pb-2">
+              <span class="font-display text-xl font-semibold text-espresso-900">
+                {floor.name}
+              </span>
+            </h3>
+            <ul class="mt-2">
+              {floor.rooms.map((room) => (
+                <li>
+                  <button
+                    type="button"
+                    data-room-ref={room.id}
+                    data-floor-ref={floor.id}
+                    class="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left transition hover:bg-white data-active:bg-white"
+                  >
+                    <span
+                      class:list={[
+                        'size-3 flex-none rounded-sm ring-1 ring-espresso-900/10',
+                        swatches[room.category],
+                      ]}
+                      aria-hidden="true"
+                    />
+                    <span class="flex-1 text-espresso-900">
+                      {room.name}
+                      {room.note && (
+                        <span class="block text-xs text-stone-500">
+                          {room.note}
+                        </span>
+                      )}
+                    </span>
+                    <span class="text-sm text-stone-600 tabular-nums">
+                      {formatArea(room.area)}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="flex items-center gap-3 px-2 text-sm text-stone-600">
+          <span
+            class="size-3 flex-none rounded-sm bg-[repeating-linear-gradient(45deg,var(--color-cream-200)_0_3px,var(--color-stone-400)_3px_4px)] ring-1 ring-espresso-900/10"
+            aria-hidden="true"
+          ></span>
+          Dachschräge · Flächen laut Bauplan
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* 3D-Stapel der Etagen. Die Ansicht wählt der Radio-Umschalter per :has(). */
+  .fp-stage {
+    container-type: inline-size;
+    perspective: 2200px;
+  }
+  .fp-scene {
+    transform-style: preserve-3d;
+  }
+  .fp-layer {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--fp-w);
+    aspect-ratio: 675 / 1140;
+    translate: -50% -50%;
+    overflow: visible;
+    transition:
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.5s ease;
+  }
+  .fp-labels,
+  .fp-area {
+    transition: opacity 0.4s ease;
+  }
+
+  /* Beide Etagen: schräg von oben, Dachgeschoss schwebt über dem 1. OG */
+  .fp:has(input[value='all']:checked) .fp-stage {
+    aspect-ratio: 1;
+  }
+  .fp:has(input[value='all']:checked) .fp-layer {
+    translate: -50% -58%;
+  }
+  .fp:has(input[value='all']:checked) .fp-layer[data-floor='og'] {
+    transform: scale3d(var(--fp-stack), var(--fp-stack), var(--fp-stack))
+      rotateX(58deg) rotateZ(-38deg) translateZ(-24cqw);
+  }
+  .fp:has(input[value='all']:checked) .fp-layer[data-floor='dg'] {
+    transform: scale3d(var(--fp-stack), var(--fp-stack), var(--fp-stack))
+      rotateX(58deg) rotateZ(-38deg) translateZ(24cqw);
+    filter: drop-shadow(0 30px 30px rgb(0 0 0 / 0.18));
+  }
+  .fp:has(input[value='all']:checked) .fp-area {
+    opacity: 0;
+  }
+
+  /* 1. OG: flach, Dachgeschoss hebt ab und verschwindet */
+  .fp:has(input[value='og']:checked) .fp-layer[data-floor='dg'] {
+    transform: translateZ(60cqw);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Dachgeschoss: flach, 1. OG bleibt als Schatten darunter sichtbar */
+  .fp:has(input[value='dg']:checked) .fp-layer[data-floor='og'] {
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .fp:has(input[value='dg']:checked) .fp-layer[data-floor='og'] .fp-labels {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fp-layer,
+    .fp-labels,
+    .fp-area {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Raum in Liste und Plan gemeinsam hervorheben; Klick wechselt zur Etage.
+  const root = document.querySelector<HTMLElement>('[data-floorplan]');
+  if (root) {
+    const setActive = (id: string | null) => {
+      root
+        .querySelectorAll<HTMLElement | SVGElement>(
+          '[data-room], [data-room-ref]',
+        )
+        .forEach((el) => {
+          const match =
+            id !== null &&
+            (el.dataset.room === id || el.dataset.roomRef === id);
+          el.toggleAttribute('data-active', match);
+        });
+    };
+
+    root
+      .querySelectorAll<HTMLButtonElement>('[data-room-ref]')
+      .forEach((button) => {
+        const id = button.dataset.roomRef ?? null;
+        button.addEventListener('mouseenter', () => setActive(id));
+        button.addEventListener('focus', () => setActive(id));
+        button.addEventListener('mouseleave', () => setActive(null));
+        button.addEventListener('blur', () => setActive(null));
+        button.addEventListener('click', () => {
+          const current = root.querySelector<HTMLInputElement>(
+            'input[name="fp-view"]:checked',
+          );
+          if (current?.value === 'all') return;
+          const radio = root.querySelector<HTMLInputElement>(
+            `input[name="fp-view"][value="${button.dataset.floorRef}"]`,
+          );
+          if (radio) radio.checked = true;
+        });
+      });
+
+    root.querySelectorAll<SVGElement>('[data-room]').forEach((room) => {
+      room.addEventListener('mouseenter', () =>
+        setActive(room.dataset.room ?? null),
+      );
+      room.addEventListener('mouseleave', () => setActive(null));
+    });
+  }
+</script>

@@ -1,10 +1,17 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/fraunces';
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  /*
+   * Schriften aus dem Design-Entwurf: reine System-Schriftstapel, es wird nichts
+   * nachgeladen (kein CDN, kein Webfont). Apple-Geräte zeigen Iowan Old Style bzw.
+   * SF Pro, andere Systeme fallen auf Palatino/Georgia bzw. Segoe UI/Roboto zurück.
+   */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-display:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia,
+    serif;
 
   /*
    * Farbkonzept aus den Wohnungsfotos abgeleitet:
@@ -19,6 +26,7 @@
   --color-oak-300: oklch(0.82 0.065 70);
   --color-oak-500: oklch(0.7 0.085 65);
 
+  --color-terra-200: oklch(0.9 0.04 55);
   --color-terra-300: oklch(0.8 0.08 50);
   --color-terra-500: oklch(0.64 0.12 45);
   --color-terra-700: oklch(0.52 0.12 40);
@@ -28,8 +36,26 @@
   --color-espresso-800: oklch(0.31 0.025 50);
   --color-espresso-900: oklch(0.235 0.018 50);
 
+  --color-olive-100: oklch(0.93 0.025 125);
+  --color-olive-200: oklch(0.86 0.05 125);
   --color-olive-500: oklch(0.56 0.08 125);
   --color-olive-700: oklch(0.42 0.065 125);
+
+  /* Verfügbarkeits-Lämpchen (Design-Entwurf): Grün mit pulsierendem Ring */
+  --color-available: #8fd19e;
+  --animate-availability: availability-pulse 2s infinite;
+
+  @keyframes availability-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(143 209 158 / 0.6);
+    }
+    70% {
+      box-shadow: 0 0 0 12px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
 }
 
 @layer base {
