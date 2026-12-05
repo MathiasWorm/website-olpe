@@ -93,19 +93,19 @@ export const sharedSpaces: SpaceCard[] = [
     photo: photos.livingLounge,
     roomId: 'og-living',
     tag: 'Wohnzimmer',
-    title: 'Entspannte Filmabende',
+    title: 'Gesellige Abende',
   },
   {
     photo: photos.bathWhirlpool,
     roomId: 'dg-bath',
     tag: 'Bad',
-    title: 'Beruhigende Bäder im Whirlpool',
+    title: 'Entspannte Bäder im Whirlpool',
   },
   {
     photo: photos.terraceLounge,
     roomId: 'og-terrace',
     tag: 'Dachterrasse',
-    title: 'Sonnige Grillfeste mit der ganzen Familie',
+    title: 'Relaxen und Grillen im eigenen Bereich',
   },
 ];
 
@@ -127,7 +127,7 @@ export const sleepingSpaces: SpaceCard[] = [
     photo: photos.office,
     roomId: 'dg-office',
     tag: 'Schlafzimmer 3',
-    title: 'Schlafsofa für zwei',
+    title: 'Büro mit Schlafcouch',
   },
 ];
 
