@@ -50,6 +50,11 @@ export const apartment = {
       text: 'Gegen Gebühr.',
     },
     {
+      icon: 'washer',
+      title: 'Waschmaschine',
+      text: 'Ideal für längere Aufenthalte.',
+    },
+    {
       icon: 'towel',
       title: 'Bettwäsche & Handtücher',
       text: 'Inklusive.',
@@ -68,6 +73,11 @@ export const apartment = {
       text: 'Sicher unterwegs zwischen den Etagen.',
     },
     {
+      icon: 'highchair',
+      title: 'Kinderhochstuhl',
+      text: 'Damit die Kleinsten mit am Tisch sitzen.',
+    },
+    {
       icon: 'playground',
       title: 'Spielplatz gegenüber',
       text: 'Zum Toben nur ein paar Schritte entfernt.',
@@ -75,7 +85,7 @@ export const apartment = {
     {
       icon: 'toys',
       title: 'Kinderspielzeug',
-      text: 'Für Regentage und ruhige Stunden.',
+      text: 'Für Regentage und gemeinsame Stunden.',
     },
   ],
   houseRules: [
