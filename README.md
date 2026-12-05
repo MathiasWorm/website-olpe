@@ -22,3 +22,11 @@ Für eine eigene Domain die Repository-Variablen `SITE_URL` (z. B. `https://www.
 `BASE_PATH` (`/`) setzen und die Domain in den Pages-Einstellungen eintragen.
 
 Projektkonventionen: siehe [AGENTS.md](AGENTS.md).
+
+## Urheberrecht
+
+© Mathias Worm. Alle Rechte vorbehalten.
+
+Dieses Repository ist öffentlich einsehbar, steht aber unter **keiner** Open-Source-Lizenz.
+Quellcode, Texte, Fotos und Grundrisse dürfen ohne vorherige schriftliche Zustimmung weder
+kopiert, verändert, weiterverbreitet noch für eigene Projekte verwendet werden.
