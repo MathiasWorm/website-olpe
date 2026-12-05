@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import Hero from '../Hero.astro';
+import Gallery from '../Gallery.astro';
+import FloorPlan from '../FloorPlan.astro';
+import Amenities from '../Amenities.astro';
+import Testimonials from '../Testimonials.astro';
+import Faq from '../Faq.astro';
+import BookingCta from '../BookingCta.astro';
+import SiteFooter from '../SiteFooter.astro';
+import { getLang } from '../../i18n';
+import { useTranslations } from '../../i18n/ui';
+
+// Startseite in der Sprache der aufrufenden Route (/ oder /en/).
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<BaseLayout
+  title={t.meta.homeTitle}
+  description={t.meta.homeDescription}
+  route="home"
+>
+  <SiteHeader />
+  <main>
+    <Hero />
+    <Gallery />
+    <FloorPlan />
+    <Amenities />
+    <Testimonials />
+    <Faq />
+  </main>
+  <SiteFooter />
+  <BookingCta />
+</BaseLayout>

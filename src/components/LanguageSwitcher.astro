@@ -1,0 +1,39 @@
+---
+import { getLang, languages, localeUrl, type RouteKey } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  route: RouteKey;
+  class?: string;
+}
+
+const { route, class: className } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const other = languages.find((l) => l !== lang) ?? lang;
+---
+
+<a
+  href={localeUrl(route, other)}
+  hreflang={other}
+  lang={other}
+  title={t.nav.switchLanguage}
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ring-current/30 transition hover:ring-current/70',
+    className,
+  ]}
+>
+  <svg
+    viewBox="0 0 24 24"
+    class="size-4"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9"></path>
+  </svg>
+  <span aria-hidden="true">{other.toUpperCase()}</span>
+  <span class="sr-only">{t.nav.switchLanguage}</span>
+</a>

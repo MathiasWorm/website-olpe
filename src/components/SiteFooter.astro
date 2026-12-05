@@ -1,7 +1,11 @@
 ---
 import { apartment } from '../data/apartment';
 import { provider } from '../data/legal';
-import { url } from '../lib/url';
+import { getLang, localeUrl } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 const year = new Date().getFullYear();
 ---
@@ -10,20 +14,20 @@ const year = new Date().getFullYear();
   <div class="mx-auto flex max-w-6xl flex-col gap-6 border-t border-white/10 px-6 pt-8 sm:flex-row sm:items-center sm:justify-between">
     <p>
       <span class="font-display text-base font-semibold text-white">
-        {apartment.name}
+        {apartment.name[lang]}
       </span>{' '}
       · {apartment.location}
     </p>
-    <nav aria-label="Rechtliches">
+    <nav aria-label={t.footer.legalLabel}>
       <ul class="flex gap-6">
         <li>
-          <a class="hover:text-white" href={url('/impressum')}>
-            Impressum
+          <a class="hover:text-white" href={localeUrl('imprint', lang)}>
+            {t.footer.imprint}
           </a>
         </li>
         <li>
-          <a class="hover:text-white" href={url('/datenschutz')}>
-            Datenschutz
+          <a class="hover:text-white" href={localeUrl('privacy', lang)}>
+            {t.footer.privacy}
           </a>
         </li>
       </ul>

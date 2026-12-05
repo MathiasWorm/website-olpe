@@ -1,30 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import Hero from '../components/Hero.astro';
-import Gallery from '../components/Gallery.astro';
-import FloorPlan from '../components/FloorPlan.astro';
-import Amenities from '../components/Amenities.astro';
-import Testimonials from '../components/Testimonials.astro';
-import Faq from '../components/Faq.astro';
-import BookingCta from '../components/BookingCta.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import { apartment } from '../data/apartment';
+import Home from '../components/pages/Home.astro';
 ---
 
-<BaseLayout
-  title={`${apartment.name} ${apartment.tagline} – Ferienwohnung in Olpe am Biggesee`}
-  description="Moderne Ferienwohnung in Olpe für bis zu 6 Gäste: 120 m², Dachterrasse, zwei Bäder mit Whirlpool, ruhig und zentral nahe dem Biggesee. Jetzt Verfügbarkeit prüfen."
->
-  <SiteHeader />
-  <main>
-    <Hero />
-    <Gallery />
-    <FloorPlan />
-    <Amenities />
-    <Testimonials />
-    <Faq />
-  </main>
-  <SiteFooter />
-  <BookingCta />
-</BaseLayout>
+<Home />

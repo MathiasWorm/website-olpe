@@ -3,16 +3,17 @@ import Photo from './Photo.astro';
 import { apartment, rating } from '../data/apartment';
 import { heroPhoto } from '../data/photos';
 import { holiduUrl } from '../lib/holidu';
+import { getLang, intlLocale } from '../i18n';
+import { useTranslations } from '../i18n/ui';
 
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 const { hero, facts } = apartment;
 
-const formattedScore = rating.score.toLocaleString('de-DE', {
+const formattedScore = rating.score.toLocaleString(intlLocale[lang], {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
-const reviewCount = `${rating.count} verifizierte ${
-  rating.count === 1 ? 'Gästebewertung' : 'Gästebewertungen'
-}`;
 ---
 
 <section
@@ -33,16 +34,16 @@ const reviewCount = `${rating.count} verifizierte ${
   <div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-end gap-10 px-6 pt-32 pb-12 text-white sm:pb-16 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:pb-24">
     <div class="text-shadow-lg text-shadow-black/40">
       <p class="text-xs font-semibold tracking-[0.18em] text-terra-300 uppercase">
-        {hero.eyebrow}
+        {hero.eyebrow[lang]}
       </p>
       <h1 class="mt-4 font-display text-5xl leading-[1.05] font-medium tracking-tight sm:text-7xl lg:text-[5.6rem]">
-        {hero.headline.map((line) => (
+        {hero.headline[lang].map((line) => (
           <span class="block">{line}</span>
         ))}
-        <em class="block text-terra-300">{hero.headlineAccent}</em>
+        <em class="block text-terra-300">{hero.headlineAccent[lang]}</em>
       </h1>
       <p class="mt-6 max-w-[46ch] text-lg text-white/85 text-pretty">
-        {hero.lead}
+        {hero.lead[lang]}
       </p>
 
       <div
@@ -54,18 +55,18 @@ const reviewCount = `${rating.count} verifizierte ${
           data-open-booking
           class="rounded-full bg-terra-700 px-7 py-3.5 font-semibold text-white shadow-lg transition hover:bg-terra-800"
         >
-          Verfügbarkeit prüfen
+          {t.booking.checkAvailability}
         </button>
         <a
-          href={holiduUrl()}
+          href={holiduUrl({ lang })}
           target="_blank"
           rel="noopener"
           class="rounded-full border border-white/35 bg-white/12 px-7 py-3.5 font-semibold text-white backdrop-blur-md transition hover:bg-white/22"
         >
-          Jetzt buchen
+          {t.booking.bookNow}
         </a>
         <p class="text-sm text-white/75 text-shadow-sm text-shadow-black/40">
-          ab {apartment.priceFrom} € / Nacht
+          {t.booking.priceFrom(apartment.priceFrom)} {t.booking.perNight}
         </p>
       </div>
     </div>
@@ -81,13 +82,13 @@ const reviewCount = `${rating.count} verifizierte ${
           class="size-2.5 flex-none rounded-full bg-available motion-safe:animate-availability"
           aria-hidden="true"
         ></span>
-        <span class="group-hover:underline">Verfügbarkeit prüfen</span>
+        <span class="group-hover:underline">{t.booking.checkAvailability}</span>
       </button>
       <dl class="mt-5 flex justify-between gap-x-2 border-t border-white/20 pt-5 sm:gap-x-9">
         {facts.map((fact) => (
           <div class="flex flex-col-reverse items-center justify-end text-center">
             <dt class="mt-1 text-[0.6875rem] leading-tight font-medium text-white/70 max-[359px]:text-[0.625rem] sm:text-[0.8125rem] sm:whitespace-nowrap">
-              {fact.label}
+              {fact.label[lang]}
             </dt>
             <dd class="text-3xl leading-none font-semibold tracking-tight tabular-nums sm:text-4xl">
               {fact.value}
@@ -99,12 +100,14 @@ const reviewCount = `${rating.count} verifizierte ${
       <div class="mt-6 flex items-center gap-4 border-t border-white/20 pt-5">
         <span class="rounded-xl bg-white px-2.5 py-1 text-lg font-semibold tracking-tight text-espresso-900 tabular-nums">
           {formattedScore}
-          <span class="sr-only"> von {rating.maxScore} Punkten</span>
+          <span class="sr-only">{t.hero.scoreOf(rating.maxScore)}</span>
         </span>
         <p class="text-sm leading-snug text-white/85">
-          <span class="font-semibold text-white">„{rating.label}“</span>
+          <span class="font-semibold text-white">
+            {t.quote(rating.label[lang])}
+          </span>
           <span class="block text-white/70">
-            {reviewCount} auf {rating.source}
+            {t.hero.verifiedReviews(rating.count, rating.source)}
           </span>
         </p>
       </div>

@@ -1,16 +1,33 @@
 ---
 import '../styles/global.css';
 import { url } from '../lib/url';
+import {
+  defaultLang,
+  getLang,
+  languages,
+  localeUrl,
+  ogLocale,
+  type RouteKey,
+} from '../i18n';
 
 interface Props {
   title: string;
   description: string;
-  lang?: 'de' | 'en' | 'nl';
+  /** Seite mit Übersetzungen: erzeugt hreflang-Verweise auf alle Sprachen. */
+  route?: RouteKey;
   noindex?: boolean;
 }
 
-const { title, description, lang = 'de', noindex = false } = Astro.props;
+const { title, description, route, noindex = false } = Astro.props;
+const lang = getLang(Astro.currentLocale);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternates = route
+  ? languages.map((l) => ({
+      lang: l,
+      href: new URL(localeUrl(route, l), Astro.site).href,
+    }))
+  : [];
+const xDefault = alternates.find((a) => a.lang === defaultLang);
 ---
 
 <!doctype html>
@@ -21,13 +38,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.lang} href={a.href} />
+    ))}
+    {xDefault && (
+      <link rel="alternate" hreflang="x-default" href={xDefault.href} />
+    )}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {languages
+      .filter((l) => l !== lang && route)
+      .map((l) => (
+        <meta property="og:locale:alternate" content={ogLocale[l]} />
+      ))}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

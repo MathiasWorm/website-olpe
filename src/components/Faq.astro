@@ -1,27 +1,29 @@
 ---
 import { apartment } from '../data/apartment';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
 <section id="faq" class="bg-cream-100 py-20 sm:py-24">
   <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
     <div>
       <p class="text-sm font-semibold tracking-widest text-terra-700 uppercase">
-        Häufige Fragen
+        {t.faq.eyebrow}
       </p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-espresso-900 sm:text-4xl">
-        Gut vorbereitet anreisen
+        {t.faq.title}
       </h2>
-      <p class="mt-4 text-stone-600">
-        Das Wichtigste zu An- und Abreise, Ausstattung und den Hausregeln auf
-        einen Blick.
-      </p>
+      <p class="mt-4 text-stone-600">{t.faq.lead}</p>
     </div>
 
     <div class="divide-y divide-espresso-900/10 border-y border-espresso-900/10">
       {apartment.faq.map((item, i) => (
         <details class="group" open={i === 0}>
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-lg font-semibold text-espresso-900 [&::-webkit-details-marker]:hidden">
-            {item.question}
+            {item.question[lang]}
             <span
               class="grid size-8 flex-none place-items-center rounded-full bg-white text-terra-700 transition-transform duration-300 group-open:rotate-45"
               aria-hidden="true"
@@ -38,7 +40,7 @@ import { apartment } from '../data/apartment';
               </svg>
             </span>
           </summary>
-          <p class="-mt-1 pr-12 pb-5 text-stone-600">{item.answer}</p>
+          <p class="-mt-1 pr-12 pb-5 text-stone-600">{item.answer[lang]}</p>
         </details>
       ))}
     </div>

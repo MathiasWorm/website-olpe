@@ -1,14 +1,18 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+import { useTranslations } from '../i18n/ui';
 import { privacyUpdated, provider } from '../data/legal';
 
 const h2 = 'pt-6 font-display text-2xl font-semibold text-espresso-900';
 const link = 'text-terra-700 underline';
+
+const t = useTranslations('de');
 ---
 
 <LegalLayout
-  title="Datenschutzerklärung"
-  description="Datenschutzerklärung der Ferienwohnung Welcome in Olpe."
+  title={t.meta.privacyTitle}
+  description={t.meta.privacyDescription}
+  route="privacy"
 >
   <h2 class={h2}>1. Verantwortlicher</h2>
   <address class="not-italic">
@@ -101,5 +105,5 @@ const link = 'text-terra-700 underline';
     (Art. 77 DSGVO).
   </p>
 
-  <p class="pt-6 text-sm text-stone-500">Stand: {privacyUpdated}</p>
+  <p class="pt-6 text-sm text-stone-500">Stand: {privacyUpdated.de}</p>
 </LegalLayout>

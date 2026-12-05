@@ -1,45 +1,43 @@
 ---
+import LanguageSwitcher from './LanguageSwitcher.astro';
 import { apartment } from '../data/apartment';
-import { url } from '../lib/url';
+import { getLang, localeUrl } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const links = [
+  { href: '#galerie', label: t.nav.gallery },
+  { href: '#grundriss', label: t.nav.floorPlan },
+  { href: '#ausstattung', label: t.nav.amenities },
+  { href: '#bewertungen', label: t.nav.reviews },
+  { href: '#faq', label: t.nav.faq },
+];
 ---
 
 <header class="absolute inset-x-0 top-0 z-20">
   <nav
-    class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 text-white"
-    aria-label="Hauptnavigation"
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-white"
+    aria-label={t.nav.label}
   >
     <a
-      href={url('/')}
+      href={localeUrl('home', lang)}
       class="font-display text-xl font-semibold tracking-tight"
     >
-      {apartment.name}
+      {apartment.name[lang]}
     </a>
-    <ul class="hidden items-center gap-8 text-sm font-medium sm:flex">
-      <li>
-        <a class="hover:text-oak-300" href="#galerie">
-          Galerie
-        </a>
-      </li>
-      <li>
-        <a class="hover:text-oak-300" href="#grundriss">
-          Grundriss
-        </a>
-      </li>
-      <li>
-        <a class="hover:text-oak-300" href="#ausstattung">
-          Ausstattung
-        </a>
-      </li>
-      <li>
-        <a class="hover:text-oak-300" href="#bewertungen">
-          Bewertungen
-        </a>
-      </li>
-      <li>
-        <a class="hover:text-oak-300" href="#faq">
-          FAQ
-        </a>
-      </li>
-    </ul>
+    <div class="flex items-center gap-8">
+      <ul class="hidden items-center gap-8 text-sm font-medium md:flex">
+        {links.map((link) => (
+          <li>
+            <a class="hover:text-oak-300" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <LanguageSwitcher route="home" />
+    </div>
   </nav>
 </header>

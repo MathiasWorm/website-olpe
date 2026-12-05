@@ -2,6 +2,8 @@
 import Photo from './Photo.astro';
 import type { SpaceCard } from '../data/photos';
 import { floors } from '../data/floorplan';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
   space: SpaceCard;
@@ -12,9 +14,14 @@ interface Props {
 }
 
 const { space, href, index } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 const floor = floors.find((f) => f.rooms.some((r) => r.id === space.roomId));
-const meta = [space.tag, floor?.id === 'og' ? '1. OG' : floor && 'Dachgeschoss']
+const meta = [
+  space.tag[lang],
+  floor?.id === 'og' ? t.floorPlan.firstFloorShort : floor?.name[lang],
+]
   .filter(Boolean)
   .join(' · ');
 ---
@@ -24,7 +31,7 @@ const meta = [space.tag, floor?.id === 'og' ? '1. OG' : floor && 'Dachgeschoss']
     href={href}
     data-lightbox-index={index}
     class="block aspect-[4/3] overflow-hidden rounded-2xl"
-    aria-label={`${space.photo.caption} – Großansicht öffnen`}
+    aria-label={t.gallery.openLarge(space.photo.caption[lang])}
   >
     <Photo
       photo={space.photo}
@@ -35,7 +42,7 @@ const meta = [space.tag, floor?.id === 'og' ? '1. OG' : floor && 'Dachgeschoss']
   </a>
   <figcaption class="mt-3 px-1">
     <span class="block font-display text-lg font-semibold text-espresso-900">
-      {space.title}
+      {space.title[lang]}
     </span>
     <span class="text-sm text-stone-500">{meta}</span>
   </figcaption>
