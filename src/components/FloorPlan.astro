@@ -312,6 +312,9 @@ const views = [
   }
   .fp-scene {
     transform-style: preserve-3d;
+    /* Die Szene liegt bei z = 0 und würde sonst die nach hinten versetzte
+       untere Etage für Maus-Events verdecken. */
+    pointer-events: none;
   }
   .fp-layer {
     position: absolute;
@@ -321,10 +324,16 @@ const views = [
     aspect-ratio: 675 / 1140;
     translate: -50% -50%;
     overflow: visible;
+    /* Nur gezeichnete Räume reagieren auf die Maus, nicht die leere
+       SVG-Fläche, die sonst die darunterliegende Etage verdeckt. */
+    pointer-events: none;
     transition:
       transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
       translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
       opacity 0.5s ease;
+  }
+  .fp-layer [data-room] {
+    pointer-events: visiblePainted;
   }
   .fp-labels,
   .fp-area {
@@ -333,18 +342,18 @@ const views = [
 
   /* Beide Etagen: schräg von oben, Dachgeschoss schwebt über dem 1. OG */
   .fp:has(input[value='all']:checked) .fp-stage {
-    aspect-ratio: 1;
+    aspect-ratio: 5 / 6;
   }
   .fp:has(input[value='all']:checked) .fp-layer {
-    translate: -50% -58%;
+    translate: -50% -57%;
   }
   .fp:has(input[value='all']:checked) .fp-layer[data-floor='og'] {
     transform: scale3d(var(--fp-stack), var(--fp-stack), var(--fp-stack))
-      rotateX(58deg) rotateZ(-38deg) translateZ(-24cqw);
+      rotateX(58deg) rotateZ(-38deg) translateZ(-38cqw);
   }
   .fp:has(input[value='all']:checked) .fp-layer[data-floor='dg'] {
     transform: scale3d(var(--fp-stack), var(--fp-stack), var(--fp-stack))
-      rotateX(58deg) rotateZ(-38deg) translateZ(24cqw);
+      rotateX(58deg) rotateZ(-38deg) translateZ(38cqw);
     filter: drop-shadow(0 30px 30px rgb(0 0 0 / 0.18));
   }
   .fp:has(input[value='all']:checked) .fp-area {
@@ -355,12 +364,16 @@ const views = [
   .fp:has(input[value='og']:checked) .fp-layer[data-floor='dg'] {
     transform: translateZ(60cqw);
     opacity: 0;
+  }
+  .fp:has(input[value='og']:checked) .fp-layer[data-floor='dg'] [data-room] {
     pointer-events: none;
   }
 
   /* Dachgeschoss: flach, 1. OG bleibt als Schatten darunter sichtbar */
   .fp:has(input[value='dg']:checked) .fp-layer[data-floor='og'] {
     opacity: 0.18;
+  }
+  .fp:has(input[value='dg']:checked) .fp-layer[data-floor='og'] [data-room] {
     pointer-events: none;
   }
   .fp:has(input[value='dg']:checked) .fp-layer[data-floor='og'] .fp-labels {
