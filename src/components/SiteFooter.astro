@@ -1,5 +1,6 @@
 ---
 import { apartment } from '../data/apartment';
+import { provider } from '../data/legal';
 import { url } from '../lib/url';
 
 const year = new Date().getFullYear();
@@ -27,6 +28,8 @@ const year = new Date().getFullYear();
         </li>
       </ul>
     </nav>
-    <p>© {year}</p>
+    <p>
+      © {year} {provider.name}
+    </p>
   </div>
 </footer>
