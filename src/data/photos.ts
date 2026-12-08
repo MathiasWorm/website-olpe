@@ -95,7 +95,7 @@ const photos = {
       en: 'Second-floor bedroom with double bed and wooden beams',
     },
     caption: {
-      de: 'Schlafzimmer im 2. OG',
+      de: 'Schlafzimmer im 2. Obergeschoss',
       en: 'Bedroom on the second floor',
     },
   },
@@ -105,7 +105,10 @@ const photos = {
       de: 'Helles Schlafzimmer mit Doppelbett, Kleiderschrank und Schreibtisch',
       en: 'Bright bedroom with double bed, wardrobe and desk',
     },
-    caption: { de: 'Schlafzimmer im 1. OG', en: 'Bedroom on the first floor' },
+    caption: {
+      de: 'Schlafzimmer im 1. Obergeschoss',
+      en: 'Bedroom on the first floor',
+    },
   },
   office: {
     file: '09-office-sofa-bed.jpg',
