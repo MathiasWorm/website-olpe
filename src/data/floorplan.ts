@@ -1,8 +1,8 @@
 import { intlLocale, type Lang, type Localized } from '../i18n';
 
 /**
- * Grundriss der Ferienwohnung, nachgezeichnet aus den Bauplänen (1. OG und
- * Dachgeschoss). Koordinaten sind Pixel der Originalpläne (1254 × 1254 px);
+ * Grundriss der Ferienwohnung, nachgezeichnet aus den Bauplänen (1. und 2.
+ * Obergeschoss). Koordinaten sind Pixel der Originalpläne (1254 × 1254 px);
  * beide Pläne sind deckungsgleich, daher teilen sich die Etagen ein
  * Koordinatensystem. Flächen laut Bauplan.
  */
@@ -143,7 +143,7 @@ export const floors: Floor[] = [
   },
   {
     id: 'dg',
-    name: { de: 'Dachgeschoss', en: 'Top floor' },
+    name: { de: '2. Obergeschoss', en: 'Second floor' },
     level: '+5,60 m',
     outline: core,
     rooms: [

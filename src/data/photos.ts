@@ -95,8 +95,8 @@ const photos = {
       en: 'Top-floor bedroom with double bed and wooden beams',
     },
     caption: {
-      de: 'Schlafzimmer im Dachgeschoss',
-      en: 'Bedroom on the top floor',
+      de: 'Schlafzimmer im 2. OG',
+      en: 'Bedroom on the second floor',
     },
   },
   bedroomFirstFloor: {
