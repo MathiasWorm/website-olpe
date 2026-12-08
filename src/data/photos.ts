@@ -91,8 +91,8 @@ const photos = {
   bedroomAttic: {
     file: '10-bedroom-second-floor.jpg',
     alt: {
-      de: 'Schlafzimmer unter dem Dach mit Doppelbett und Holzbalken',
-      en: 'Top-floor bedroom with double bed and wooden beams',
+      de: 'Schlafzimmer im zweiten Obergeschoss mit Doppelbett und Holzbalken',
+      en: 'Second-floor bedroom with double bed and wooden beams',
     },
     caption: {
       de: 'Schlafzimmer im 2. OG',
@@ -180,7 +180,10 @@ export const sleepingSpaces: SpaceCard[] = [
     photo: photos.bedroomAttic,
     roomId: 'dg-bedroom',
     tag: { de: 'Schlafzimmer 1', en: 'Bedroom 1' },
-    title: { de: 'Doppelbett unter dem Dach', en: 'Double bed under the roof' },
+    title: {
+      de: 'Doppelbett im zweiten Obergeschoss',
+      en: 'Double bed on the second floor',
+    },
   },
   {
     photo: photos.bedroomFirstFloor,
