@@ -63,10 +63,13 @@ const treads = (stairs: Rect & { split: number }) => {
   return lines;
 };
 
+const floorName = (id: string) =>
+  floors.find((f) => f.id === id)?.name[lang] ?? '';
+
 const views = [
   { value: 'all', label: t.floorPlan.bothFloors },
-  { value: 'og', label: t.floorPlan.firstFloorShort },
-  { value: 'dg', label: floors.find((f) => f.id === 'dg')?.name[lang] ?? '' },
+  { value: 'og', label: floorName('og') },
+  { value: 'dg', label: floorName('dg') },
 ];
 ---
 
