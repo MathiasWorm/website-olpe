@@ -359,7 +359,7 @@ const views = [
     transition: opacity 0.4s ease;
   }
 
-  /* Beide Etagen: schräg von oben, 2. OG schwebt über dem 1. OG */
+  /* Beide Etagen: schräg von oben, 2. Obergeschoss schwebt über dem 1. Obergeschoss */
   .fp:has(input[value='all']:checked) .fp-stage {
     aspect-ratio: 5 / 6;
   }
@@ -379,7 +379,7 @@ const views = [
     opacity: 0;
   }
 
-  /* 1. OG: flach, 2. OG hebt ab und verschwindet */
+  /* 1. Obergeschoss: flach, 2. Obergeschoss hebt ab und verschwindet */
   .fp:has(input[value='og']:checked) .fp-layer[data-floor='dg'] {
     transform: translateZ(60cqw);
     opacity: 0;
@@ -388,7 +388,7 @@ const views = [
     pointer-events: none;
   }
 
-  /* 2. OG: flach, 1. OG bleibt als Schatten darunter sichtbar */
+  /* 2. Obergeschoss: flach, 1. Obergeschoss bleibt als Schatten darunter sichtbar */
   .fp:has(input[value='dg']:checked) .fp-layer[data-floor='og'] {
     opacity: 0.18;
   }

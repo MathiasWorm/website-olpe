@@ -18,12 +18,7 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const floor = floors.find((f) => f.rooms.some((r) => r.id === space.roomId));
-const meta = [
-  space.tag[lang],
-  floor?.id === 'og' ? t.floorPlan.firstFloorShort : floor?.name[lang],
-]
-  .filter(Boolean)
-  .join(' · ');
+const meta = [space.tag[lang], floor?.name[lang]].filter(Boolean).join(' · ');
 ---
 
 <figure class="group">
