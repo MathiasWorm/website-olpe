@@ -75,7 +75,7 @@ const de = {
   floorPlan: {
     eyebrow: 'Grundriss',
     title: 'Zwei Etagen, ein Zuhause',
-    lead: 'Im 1. OG liegen Wohnzimmer, Küche mit Zugang zur Dachterrasse, Schlafzimmer und Duschbad. Über die Treppe geht es ins Dachgeschoss mit zweitem Schlafzimmer, Büro mit Schlafsofa und großem Bad mit Whirlpool.',
+    lead: 'Im 1. OG liegen Wohnzimmer, Küche mit Zugang zur Dachterrasse, Schlafzimmer und Duschbad. Über die Treppe geht es ins 2. Obergeschoss mit zweitem Schlafzimmer, Büro mit Schlafsofa und großem Bad mit Whirlpool.',
     viewLegend: 'Ansicht des Grundrisses',
     bothFloors: 'Beide Etagen',
     firstFloorShort: '1. OG',
@@ -188,7 +188,7 @@ const en: Ui = {
   floorPlan: {
     eyebrow: 'Floor plan',
     title: 'Two floors, one home',
-    lead: 'The first floor has the living room, a kitchen opening onto the roof terrace, a bedroom and a shower room. The stairs lead up to the top floor with a second bedroom, an office with sofa bed and a large bathroom with whirlpool.',
+    lead: 'The first floor has the living room, a kitchen opening onto the roof terrace, a bedroom and a shower room. The stairs lead up to the second floor with a second bedroom, an office with sofa bed and a large bathroom with whirlpool.',
     viewLegend: 'Floor plan view',
     bothFloors: 'Both floors',
     firstFloorShort: '1st floor',
